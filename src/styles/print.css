@@ -1,0 +1,44 @@
+/* Screen-only styles */
+.screen-only {
+  display: flex;
+}
+
+.print-only {
+  display: none;
+}
+
+/* Print styles */
+@media print {
+  .screen-only {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block !important;
+  }
+
+  .print-slide {
+    page-break-after: always;
+    page-break-inside: avoid;
+    min-height: 100vh;
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .print-slide:last-child {
+    page-break-after: auto;
+  }
+
+  /* Ensure proper sizing for print */
+  @page {
+    size: letter landscape;
+    margin: 0.5in;
+  }
+
+  /* Remove background colors for print */
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+}
