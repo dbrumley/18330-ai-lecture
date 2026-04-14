@@ -1,3 +1,4 @@
+import { Layers, Shield, Crosshair } from "lucide-react";
 import type { Slide } from "@/types/slides";
 
 export const slide: Slide = {
@@ -10,6 +11,7 @@ export const slide: Slide = {
       <div className="grid grid-cols-3 gap-5">
         {/* Section 1: The Landscape */}
         <div className="rounded-md border border-border bg-card p-6 flex flex-col gap-4">
+          <Layers className="h-7 w-7 text-accent-blue mb-1" />
           <div className="flex items-center gap-2">
             <span className="text-xl font-bold text-accent-blue">01</span>
             <h3 className="text-xl font-semibold">The AI Landscape</h3>
@@ -39,6 +41,7 @@ export const slide: Slide = {
 
         {/* Section 2: AI for Security */}
         <div className="rounded-md border border-border bg-card p-6 flex flex-col gap-4">
+          <Shield className="h-7 w-7 text-accent-teal mb-1" />
           <div className="flex items-center gap-2">
             <span className="text-xl font-bold text-accent-teal">02</span>
             <h3 className="text-xl font-semibold">AI for Security</h3>
@@ -68,6 +71,7 @@ export const slide: Slide = {
 
         {/* Section 3: Deep Dives */}
         <div className="rounded-md border border-border bg-card p-6 flex flex-col gap-4">
+          <Crosshair className="h-7 w-7 text-accent-red mb-1" />
           <div className="flex items-center gap-2">
             <span className="text-xl font-bold text-accent-red">03</span>
             <h3 className="text-xl font-semibold">Deep Dives</h3>

@@ -1,4 +1,25 @@
+import { Bar, BarChart, Cell, Pie, PieChart } from "recharts"
+import { ChartContainer, type ChartConfig } from "@/components/ui/chart"
 import type { Slide } from "@/types/slides"
+
+const pieConfig1: ChartConfig = {
+  filled: { color: "#569cd6" },
+  empty: { color: "#414a56" },
+}
+
+const pieConfig2: ChartConfig = {
+  filled: { color: "#f44747" },
+  empty: { color: "#414a56" },
+}
+
+const barConfig: ChartConfig = {
+  score: { label: "SWE-bench" },
+}
+
+const barData = [
+  { year: "2024", score: 4 },
+  { year: "2026", score: 93.9 },
+]
 
 export const slide: Slide = {
   id: 2,
@@ -16,10 +37,27 @@ export const slide: Slide = {
         </p>
       </div>
 
-      {/* Statistics grid */}
+      {/* Statistics grid — chart on top, number, then text */}
       <div className="grid grid-cols-3 gap-4">
-        <div className="rounded-md border border-border bg-card p-5">
-          <span className="text-4xl font-bold text-accent-blue">78%</span>
+        {/* 78% adoption */}
+        <div className="rounded-md border border-border bg-card p-5 flex flex-col items-center text-center">
+          <ChartContainer config={pieConfig1} className="h-[120px] w-[120px]">
+            <PieChart>
+              <Pie
+                data={[{ value: 78 }, { value: 22 }]}
+                dataKey="value"
+                innerRadius={36}
+                outerRadius={50}
+                startAngle={90}
+                endAngle={-270}
+                strokeWidth={0}
+              >
+                <Cell fill="var(--color-filled)" />
+                <Cell fill="var(--color-empty)" />
+              </Pie>
+            </PieChart>
+          </ChartContainer>
+          <span className="text-4xl font-bold text-accent-blue mt-2">78%</span>
           <p className="mt-2 text-base leading-relaxed">
             of organizations used AI in 2024
           </p>
@@ -30,13 +68,30 @@ export const slide: Slide = {
               rel="noopener noreferrer"
               className="underline underline-offset-2 transition-colors hover:text-foreground"
             >
-              Stanford HAI AI Index Report, 2025
+              Stanford HAI, 2025
             </a>
           </p>
         </div>
 
-        <div className="rounded-md border border-border bg-card p-5">
-          <span className="text-4xl font-bold text-accent-red">82%</span>
+        {/* 82% hackers */}
+        <div className="rounded-md border border-border bg-card p-5 flex flex-col items-center text-center">
+          <ChartContainer config={pieConfig2} className="h-[120px] w-[120px]">
+            <PieChart>
+              <Pie
+                data={[{ value: 82 }, { value: 18 }]}
+                dataKey="value"
+                innerRadius={36}
+                outerRadius={50}
+                startAngle={90}
+                endAngle={-270}
+                strokeWidth={0}
+              >
+                <Cell fill="var(--color-filled)" />
+                <Cell fill="var(--color-empty)" />
+              </Pie>
+            </PieChart>
+          </ChartContainer>
+          <span className="text-4xl font-bold text-accent-red mt-2">82%</span>
           <p className="mt-2 text-base leading-relaxed">
             of hackers are already using AI
           </p>
@@ -47,15 +102,28 @@ export const slide: Slide = {
               rel="noopener noreferrer"
               className="underline underline-offset-2 transition-colors hover:text-foreground"
             >
-              Bugcrowd Inside the Mind of a Hacker, 2026
+              Bugcrowd, 2026
             </a>
           </p>
         </div>
 
-        <div className="rounded-md border border-border bg-card p-5">
-          <span className="text-4xl font-bold text-accent-yellow">4% &rarr; 93.9%</span>
+        {/* 4% → 93.9% velocity */}
+        <div className="rounded-md border border-border bg-card p-5 flex flex-col items-center text-center">
+          <ChartContainer config={barConfig} className="h-[120px] w-[140px]">
+            <BarChart data={barData} barGap={8}>
+              <Bar dataKey="score" radius={[4, 4, 0, 0]}>
+                {barData.map((entry, index) => (
+                  <Cell
+                    key={entry.year}
+                    fill={index === 0 ? "#414a56" : "#dcdcaa"}
+                  />
+                ))}
+              </Bar>
+            </BarChart>
+          </ChartContainer>
+          <span className="text-4xl font-bold text-accent-yellow mt-2">4% &rarr; 93.9%</span>
           <p className="mt-2 text-base leading-relaxed">
-            SWE-bench Verified in 2 years &mdash; AI went from barely functional to near-expert at autonomous software engineering
+            SWE-bench Verified in just 2 years
           </p>
           <p className="mt-2 text-sm text-muted-foreground">
             <a
