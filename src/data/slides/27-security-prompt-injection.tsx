@@ -1,21 +1,5 @@
+import { RoleLine } from "@/components/role-line"
 import type { Slide } from "@/types/slides"
-
-function RoleLine({
-  role,
-  colorClass,
-  children,
-}: {
-  role: string
-  colorClass: string
-  children: React.ReactNode
-}) {
-  return (
-    <div className="space-y-1">
-      <div className={`font-mono text-xs ${colorClass}`}>&lt;|{role}|&gt;</div>
-      <div className="pl-4 text-sm leading-relaxed">{children}</div>
-    </div>
-  )
-}
 
 export const slide: Slide = {
   id: 27,
