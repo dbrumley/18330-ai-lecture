@@ -56,13 +56,14 @@ export const slide: Slide = {
       {/* The headline claim */}
       <div className="rounded-md border-2 border-accent-blue bg-accent-blue/5 p-5">
         <p className="text-3xl font-bold leading-tight">
-          <span className="text-accent-blue">AI fluency is going to be a requirement</span> in
-          security going forward.
+          <span className="text-accent-blue">AI fluency is increasingly a requirement</span> in
+          security work.
         </p>
         <p className="text-base text-muted-foreground mt-2 leading-snug">
-          Not a specialization. Not a separate track. The baseline for working in security
-          &mdash; offense or defense &mdash; is shifting to include knowing how these systems
-          work, where they fail, and how to build on them.
+          The baseline for many security roles &mdash; offense and defense &mdash; appears to be
+          shifting to include knowing how these systems work, where they fail, and how to build
+          on them. How fast and how far that shift goes is still open, but the direction is
+          visible in hiring, tooling, and the research agenda.
         </p>
       </div>
 
@@ -85,9 +86,9 @@ export const slide: Slide = {
 
       <div className="rounded-md border-l-4 border-accent-yellow bg-card p-4 mt-auto">
         <p className="text-base leading-snug">
-          If you&rsquo;re graduating into security roles: the people who pair traditional
-          security skills with LLM-era literacy will be the ones building both the attacks and
-          the defenses that matter.
+          For students heading into security roles: the people combining traditional security
+          skills with LLM-era literacy are working at the frontiers of AI security research and
+          practice today.
         </p>
       </div>
     </div>
@@ -95,9 +96,10 @@ export const slide: Slide = {
   notes: (
     <div className="space-y-3">
       <p>
-        Land the one line: <em>AI fluency is a requirement, not a specialization.</em> Students
-        should leave with that as the single take-home from 110 minutes of material. The
-        five-box recap gives them the section hooks to remember where everything sits.
+        Land the one line: <em>AI fluency is increasingly a requirement in security work.</em>{" "}
+        Hedged intentionally &mdash; the shift is visible in hiring and research agendas, but
+        the final shape of the market is still open. The five-box recap gives students the
+        section hooks to remember where everything sits.
       </p>
     </div>
   ),
