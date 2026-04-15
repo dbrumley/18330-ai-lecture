@@ -23,11 +23,11 @@
 /* Print styles */
 @media print {
   /* Scale the rem base down so all text / padding / gaps shrink together.
-     At 16px → 13.6px (85%) every slide fits within landscape-letter with
-     0.5in margins; at 100% several content-heavy slides overflow by
-     70–126px. Audit in Presentation.tsx comments if you want to re-run. */
+     Every slide on the deck fits within landscape-letter at 0.5in margins
+     at this size; content-heavy slides would overflow otherwise. Independent
+     of screen font-size (which is 18px for lecture-hall readability). */
   html {
-    font-size: 13.6px;
+    font-size: 13px;
   }
 
   .screen-only {

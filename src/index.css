@@ -157,5 +157,9 @@
   }
   html {
     @apply font-sans;
+    /* Bigger rem base on screen for lecture-hall viewing. Every text/padding/gap
+       size in the deck is rem-based, so this scales everything proportionally.
+       Print CSS overrides this to 13.6px so slides still fit on a page. */
+    font-size: 18px;
   }
 }

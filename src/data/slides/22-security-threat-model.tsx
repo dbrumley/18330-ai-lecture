@@ -5,7 +5,7 @@ import type { Slide } from "@/types/slides";
 export const slide: Slide = {
   id: 22,
   title: "Threat Model",
-  reveals: 3,
+  reveals: 4,
   content: (
     <div className="flex h-full flex-col gap-5">
       <h2 className="text-5xl font-bold tracking-tight">Threat Model</h2>
@@ -125,11 +125,13 @@ export const slide: Slide = {
         </Reveal>
       </div>
 
-      <KeyInsight className="mt-auto">
-        Every attack in this section pins one point on each axis. When you
-        read a new paper or incident, locate it on the three axes first
-        &mdash; the defense usually follows.
-      </KeyInsight>
+      <Reveal step={4} className="mt-auto">
+        <KeyInsight>
+          Every attack in this section pins one point on each axis. When you
+          read a new paper or incident, locate it on the three axes first
+          &mdash; the defense usually follows.
+        </KeyInsight>
+      </Reveal>
     </div>
   ),
   notes: (
