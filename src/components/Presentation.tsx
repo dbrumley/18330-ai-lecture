@@ -11,6 +11,15 @@ import {
 import type { Slide } from "@/types/slides";
 import { RevealContext } from "@/components/reveal";
 import { Badge } from "@/components/ui/badge";
+import {
+  Command,
+  CommandDialog,
+  CommandEmpty,
+  CommandGroup,
+  CommandInput,
+  CommandItem,
+  CommandList,
+} from "@/components/ui/command";
 import { useTheme } from "@/components/theme-provider";
 import {
   SECTIONS,
@@ -92,7 +101,6 @@ export function Presentation({ slides }: PresentationProps) {
   const [revealIndex, setRevealIndex] = useState(0);
   const [showNotes, setShowNotes] = useState(false);
   const [jumpOpen, setJumpOpen] = useState(false);
-  const [jumpValue, setJumpValue] = useState("");
 
   const maxReveals = slides[currentSlide]?.reveals ?? 0;
 
@@ -145,7 +153,6 @@ export function Presentation({ slides }: PresentationProps) {
         setShowNotes((prev) => !prev);
       } else if (e.key === "j") {
         e.preventDefault();
-        setJumpValue("");
         setJumpOpen(true);
       }
     };
@@ -177,59 +184,45 @@ export function Presentation({ slides }: PresentationProps) {
   const slide = slides[currentSlide];
   const progress = ((currentSlide + 1) / slides.length) * 100;
 
-  const submitJump = () => {
-    const n = parseInt(jumpValue, 10);
-    if (!isNaN(n) && n >= 1 && n <= slides.length) {
-      goTo(n - 1);
-    }
-    setJumpOpen(false);
-    setJumpValue("");
-  };
-
   return (
     <div className="presentation-container">
-      {/* Jump-to-slide dialog */}
-      {jumpOpen && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-sm motion-safe:animate-in motion-safe:fade-in motion-safe:duration-150"
-          onClick={() => {
-            setJumpOpen(false);
-            setJumpValue("");
-          }}
-        >
-          <form
-            onClick={(e) => e.stopPropagation()}
-            onSubmit={(e) => {
-              e.preventDefault();
-              submitJump();
-            }}
-            className="flex min-w-[20rem] flex-col gap-3 rounded-md border border-border bg-card p-5 shadow-2xl"
-          >
-            <div className="text-sm font-semibold">Jump to slide</div>
-            <input
-              autoFocus
-              type="number"
-              inputMode="numeric"
-              min={1}
-              max={slides.length}
-              value={jumpValue}
-              onChange={(e) => setJumpValue(e.target.value)}
-              onKeyDown={(e) => {
-                if (e.key === "Escape") {
-                  e.stopPropagation();
-                  setJumpOpen(false);
-                  setJumpValue("");
-                }
-              }}
-              placeholder={`1 \u2013 ${slides.length}`}
-              className="rounded-sm border border-border bg-background px-3 py-2 text-base outline-none focus:border-accent-blue focus:ring-1 focus:ring-accent-blue"
-            />
-            <div className="text-xs text-muted-foreground">
-              Enter to jump &middot; Esc to cancel
-            </div>
-          </form>
-        </div>
-      )}
+      {/* Jump-to-slide picker (cmdk / shadcn CommandDialog).
+          Accepts a slide number or a substring of the title; cmdk handles
+          fuzzy match, arrow-key navigation, Enter to select, Esc to close. */}
+      <CommandDialog
+        open={jumpOpen}
+        onOpenChange={setJumpOpen}
+        title="Jump to slide"
+        description="Type a number or search by title."
+      >
+        <Command>
+          <CommandInput placeholder="Jump to slide number or title…" />
+          <CommandList className="max-h-[60vh]">
+            <CommandEmpty>No matching slide.</CommandEmpty>
+            <CommandGroup>
+              {slides.map((s, i) => {
+                const n = i + 1;
+                return (
+                  <CommandItem
+                    key={s.id}
+                    // Including the number in value ensures number search works
+                    value={`${n} ${s.title}`}
+                    onSelect={() => {
+                      goTo(i);
+                      setJumpOpen(false);
+                    }}
+                  >
+                    <span className="w-8 text-right font-mono tabular-nums text-muted-foreground">
+                      {n}
+                    </span>
+                    <span className="ml-2 truncate">{s.title}</span>
+                  </CommandItem>
+                );
+              })}
+            </CommandGroup>
+          </CommandList>
+        </Command>
+      </CommandDialog>
 
       {/* Screen View */}
       <div className="screen-only flex min-h-screen flex-col">
