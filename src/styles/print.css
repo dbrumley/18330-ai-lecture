@@ -3,8 +3,21 @@
   display: flex;
 }
 
+/* Render the print-view DOM always, just keep it fully hidden on screen.
+   Libraries like recharts measure their container at mount and won't emit
+   SVGs under a `display: none` ancestor, so we can't hide with `display:
+   none`. Instead: fix to the viewport, hide with visibility + overflow, and
+   neutralize interaction. Recharts sees a real 1280×720-ish parent at mount,
+   renders its SVGs, and the user sees nothing. When print media kicks in we
+   undo all of this in the @media block below. */
 .print-only {
-  display: none;
+  position: fixed;
+  inset: 0;
+  visibility: hidden;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+  z-index: -1;
 }
 
 /* Print styles */
@@ -23,6 +36,12 @@
 
   .print-only {
     display: block !important;
+    position: static !important;
+    inset: auto !important;
+    visibility: visible !important;
+    overflow: visible !important;
+    pointer-events: auto !important;
+    z-index: auto !important;
   }
 
   .print-slide {
