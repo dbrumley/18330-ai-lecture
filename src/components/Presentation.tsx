@@ -10,6 +10,7 @@ import {
 } from "lucide-react";
 import type { Slide } from "@/types/slides";
 import { RevealContext } from "@/components/reveal";
+import { Badge } from "@/components/ui/badge";
 import { useTheme } from "@/components/theme-provider";
 import {
   SECTIONS,
@@ -23,14 +24,15 @@ function SectionChip({ slideId }: { slideId: number }) {
   if (isSectionDivider(slideId)) return null;
   const meta = SECTIONS[key];
   return (
-    <div
-      className={`pointer-events-none absolute top-0 right-0 flex items-center gap-2 rounded-bl-md border-b border-l bg-card/80 px-3 py-1.5 text-xs font-mono tracking-wide backdrop-blur-sm ${meta.borderClass}`}
+    <Badge
+      variant="outline"
       aria-hidden="true"
+      className={`pointer-events-none absolute top-0 right-0 gap-2 font-mono tracking-wide ${meta.borderClass}`}
     >
       <span className={`font-bold ${meta.colorClass}`}>{meta.number}</span>
-      <span className="text-muted-foreground">·</span>
+      <span className="text-muted-foreground">&middot;</span>
       <span className={`uppercase ${meta.colorClass}`}>{meta.label}</span>
-    </div>
+    </Badge>
   );
 }
 
