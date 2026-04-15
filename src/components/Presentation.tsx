@@ -131,12 +131,21 @@ export function Presentation({ slides }: PresentationProps) {
         <div className="flex-1 flex items-center justify-center px-12 py-10">
           <div className="w-full max-w-5xl">
             <div className="slide-content relative min-h-[600px] flex flex-col">
-              {slide && <SectionChip slideId={slide.id} />}
-              <RevealContext.Provider
-                value={{ current: revealIndex, max: maxReveals }}
+              {/* `key={currentSlide}` remounts the wrapper on every slide change,
+                  which re-triggers the fade-in animation. Result: the previous
+                  slide's DOM is torn down and the new one fades in, instead of
+                  the hard cut we had before. */}
+              <div
+                key={currentSlide}
+                className="flex flex-1 flex-col motion-safe:animate-in motion-safe:fade-in motion-safe:duration-300"
               >
-                {slide?.content}
-              </RevealContext.Provider>
+                {slide && <SectionChip slideId={slide.id} />}
+                <RevealContext.Provider
+                  value={{ current: revealIndex, max: maxReveals }}
+                >
+                  {slide?.content}
+                </RevealContext.Provider>
+              </div>
             </div>
           </div>
         </div>
