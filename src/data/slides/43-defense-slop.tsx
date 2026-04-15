@@ -2,7 +2,7 @@ import { Reveal } from "@/components/reveal";
 import type { Slide } from "@/types/slides";
 
 export const slide: Slide = {
-  id: 42,
+  id: 43,
   title: "AI Slop in Bug Bounty",
   reveals: 3,
   content: (

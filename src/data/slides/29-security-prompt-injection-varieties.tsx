@@ -1,7 +1,7 @@
 import type { Slide } from "@/types/slides";
 
 export const slide: Slide = {
-  id: 28,
+  id: 29,
   title: "Prompt Injection: Direct vs Indirect",
   content: (
     <div className="flex h-full flex-col gap-5">

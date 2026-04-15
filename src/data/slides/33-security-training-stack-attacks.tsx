@@ -38,7 +38,7 @@ const stages: StageAttack[] = [
 ];
 
 export const slide: Slide = {
-  id: 32,
+  id: 33,
   title: "Attacks Across the Training Stack",
   content: (
     <div className="flex h-full flex-col gap-5">

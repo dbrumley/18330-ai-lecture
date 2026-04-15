@@ -3,13 +3,13 @@ import { ChartContainer, type ChartConfig } from "@/components/ui/chart"
 import type { Slide } from "@/types/slides"
 
 const pieConfig1: ChartConfig = {
-  filled: { color: "#569cd6" },
-  empty: { color: "#414a56" },
+  filled: { color: "var(--color-accent-blue)" },
+  empty: { color: "var(--muted-foreground)" },
 }
 
 const pieConfig2: ChartConfig = {
-  filled: { color: "#f44747" },
-  empty: { color: "#414a56" },
+  filled: { color: "var(--color-accent-red)" },
+  empty: { color: "var(--muted-foreground)" },
 }
 
 const barConfig: ChartConfig = {
@@ -39,12 +39,12 @@ export const slide: Slide = {
 
       {/* Statistics grid — chart on top, number, then text */}
       <div className="grid grid-cols-3 gap-4">
-        {/* 78% adoption */}
+        {/* 88% adoption */}
         <div className="rounded-md border border-border bg-card p-5 flex flex-col items-center text-center">
           <ChartContainer config={pieConfig1} className="h-[120px] w-[120px]">
             <PieChart>
               <Pie
-                data={[{ value: 78 }, { value: 22 }]}
+                data={[{ value: 88 }, { value: 12 }]}
                 dataKey="value"
                 innerRadius={36}
                 outerRadius={50}
@@ -60,18 +60,18 @@ export const slide: Slide = {
               </Pie>
             </PieChart>
           </ChartContainer>
-          <span className="text-4xl font-bold text-accent-blue mt-2">78%</span>
+          <span className="text-4xl font-bold mt-2">88%</span>
           <p className="mt-2 text-base leading-relaxed">
-            of organizations used AI in 2024
+            of organizations used AI in 2025
           </p>
           <p className="mt-2 text-sm text-muted-foreground">
             <a
-              href="https://hai.stanford.edu/ai-index/2025-ai-index-report"
+              href="https://hai.stanford.edu/ai-index/2026-ai-index-report"
               target="_blank"
               rel="noopener noreferrer"
               className="underline underline-offset-2 transition-colors hover:text-foreground"
             >
-              Stanford HAI, 2025
+              Stanford HAI, 2026
             </a>
           </p>
         </div>
@@ -97,7 +97,7 @@ export const slide: Slide = {
               </Pie>
             </PieChart>
           </ChartContainer>
-          <span className="text-4xl font-bold text-accent-red mt-2">82%</span>
+          <span className="text-4xl font-bold mt-2">82%</span>
           <p className="mt-2 text-base leading-relaxed">
             of hackers are already using AI
           </p>
@@ -127,13 +127,17 @@ export const slide: Slide = {
                 {barData.map((entry, index) => (
                   <Cell
                     key={entry.year}
-                    fill={index === 0 ? "#414a56" : "#dcdcaa"}
+                    fill={
+                      index === 0
+                        ? "var(--muted-foreground)"
+                        : "var(--color-accent-yellow)"
+                    }
                   />
                 ))}
               </Bar>
             </BarChart>
           </ChartContainer>
-          <span className="text-4xl font-bold text-accent-yellow mt-2">4% &rarr; 93.9%</span>
+          <span className="text-4xl font-bold mt-2">4% &rarr; 93.9%</span>
           <p className="mt-2 text-base leading-relaxed">
             SWE-bench Verified in just 2 years
           </p>

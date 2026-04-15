@@ -1,7 +1,7 @@
 import type { Slide } from "@/types/slides";
 
 export const slide: Slide = {
-  id: 26,
+  id: 27,
   title: "The LLM Shift",
   content: (
     <div className="flex h-full flex-col gap-6">

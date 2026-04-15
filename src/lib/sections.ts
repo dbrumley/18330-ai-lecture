@@ -52,15 +52,15 @@ export const SECTIONS: Record<SectionKey, SectionMeta> = {
 // Inclusive slide-id ranges for each section.
 const RANGES: Array<[number, number, SectionKey]> = [
   [4, 13, "landscape"],
-  [14, 19, "anatomy"],
-  [20, 33, "securing"],
-  [34, 38, "offense"],
-  [39, 43, "defense"],
+  [14, 20, "anatomy"],
+  [21, 34, "securing"],
+  [35, 39, "offense"],
+  [40, 44, "defense"],
 ];
 
 // Section-divider slides — these are the big "0N" title slides and do not
 // show the breadcrumb chip (they already announce the section loudly).
-const DIVIDER_IDS = new Set([4, 14, 20, 34, 39]);
+const DIVIDER_IDS = new Set([4, 14, 21, 35, 40]);
 
 export function sectionForSlide(id: number): SectionKey | undefined {
   for (const [lo, hi, key] of RANGES) {

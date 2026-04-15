@@ -77,7 +77,7 @@ const applications: AgendaCard[] = [
 function AgendaTile({ card }: { card: AgendaCard }) {
   const Icon = card.Icon;
   return (
-    <div className="flex flex-col gap-3 rounded-md border border-border bg-card p-5">
+    <div className="flex h-full flex-col gap-3 rounded-md border border-border bg-card p-5">
       <Icon className={`h-6 w-6 ${card.color}`} />
       <div className="flex items-center gap-2">
         <span className={`text-lg font-bold ${card.color}`}>{card.number}</span>
