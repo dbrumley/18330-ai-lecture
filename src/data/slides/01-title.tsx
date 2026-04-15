@@ -10,7 +10,7 @@ export const slide: Slide = {
         <div className="flex items-center gap-3">
           <div className="h-px max-w-16 flex-1 bg-accent-blue" />
           <span className="text-base font-medium tracking-widest text-accent-blue uppercase">
-            Course 18-330
+            CMU 18-330
           </span>
         </div>
 

@@ -91,6 +91,8 @@ export function Presentation({ slides }: PresentationProps) {
   );
   const [revealIndex, setRevealIndex] = useState(0);
   const [showNotes, setShowNotes] = useState(false);
+  const [jumpOpen, setJumpOpen] = useState(false);
+  const [jumpValue, setJumpValue] = useState("");
 
   const maxReveals = slides[currentSlide]?.reveals ?? 0;
 
@@ -110,6 +112,8 @@ export function Presentation({ slides }: PresentationProps) {
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
+      // While the jump-to dialog is open, let its own input handle keys
+      if (jumpOpen) return;
       if (e.key === "ArrowRight" || e.key === " ") {
         e.preventDefault();
         if (revealIndex < maxReveals) {
@@ -139,6 +143,10 @@ export function Presentation({ slides }: PresentationProps) {
         goTo(slides.length - 1);
       } else if (e.key === "n") {
         setShowNotes((prev) => !prev);
+      } else if (e.key === "j") {
+        e.preventDefault();
+        setJumpValue("");
+        setJumpOpen(true);
       }
     };
 
@@ -153,7 +161,7 @@ export function Presentation({ slides }: PresentationProps) {
       window.removeEventListener("keydown", handleKeyDown);
       window.removeEventListener("hashchange", handleHashChange);
     };
-  }, [slides, goTo, maxReveals, currentSlide, revealIndex]);
+  }, [slides, goTo, maxReveals, currentSlide, revealIndex, jumpOpen]);
 
   // Set initial hash if none present
   useEffect(() => {
@@ -169,8 +177,60 @@ export function Presentation({ slides }: PresentationProps) {
   const slide = slides[currentSlide];
   const progress = ((currentSlide + 1) / slides.length) * 100;
 
+  const submitJump = () => {
+    const n = parseInt(jumpValue, 10);
+    if (!isNaN(n) && n >= 1 && n <= slides.length) {
+      goTo(n - 1);
+    }
+    setJumpOpen(false);
+    setJumpValue("");
+  };
+
   return (
     <div className="presentation-container">
+      {/* Jump-to-slide dialog */}
+      {jumpOpen && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-sm motion-safe:animate-in motion-safe:fade-in motion-safe:duration-150"
+          onClick={() => {
+            setJumpOpen(false);
+            setJumpValue("");
+          }}
+        >
+          <form
+            onClick={(e) => e.stopPropagation()}
+            onSubmit={(e) => {
+              e.preventDefault();
+              submitJump();
+            }}
+            className="flex min-w-[20rem] flex-col gap-3 rounded-md border border-border bg-card p-5 shadow-2xl"
+          >
+            <div className="text-sm font-semibold">Jump to slide</div>
+            <input
+              autoFocus
+              type="number"
+              inputMode="numeric"
+              min={1}
+              max={slides.length}
+              value={jumpValue}
+              onChange={(e) => setJumpValue(e.target.value)}
+              onKeyDown={(e) => {
+                if (e.key === "Escape") {
+                  e.stopPropagation();
+                  setJumpOpen(false);
+                  setJumpValue("");
+                }
+              }}
+              placeholder={`1 \u2013 ${slides.length}`}
+              className="rounded-sm border border-border bg-background px-3 py-2 text-base outline-none focus:border-accent-blue focus:ring-1 focus:ring-accent-blue"
+            />
+            <div className="text-xs text-muted-foreground">
+              Enter to jump &middot; Esc to cancel
+            </div>
+          </form>
+        </div>
+      )}
+
       {/* Screen View */}
       <div className="screen-only flex min-h-screen flex-col">
         {/* Slide content area */}
@@ -257,7 +317,7 @@ export function Presentation({ slides }: PresentationProps) {
           </div>
 
           <span className="text-muted-foreground">
-            arrows/space to navigate &middot; n for notes &middot; d to toggle theme
+            arrows/space to navigate &middot; n for notes &middot; j to jump
           </span>
 
           <div className="flex items-center gap-1">
