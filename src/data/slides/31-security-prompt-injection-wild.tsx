@@ -54,7 +54,7 @@ export const slide: Slide = {
               src="/prompt-injection/many-shot-diagram.png"
               alt="Diagram: many-shot jailbreaking uses a large number of fake user/assistant demonstrations to steer model behavior."
               className="block w-full rounded-sm"
-              loading="lazy"
+
             />
           </figure>
         </div>

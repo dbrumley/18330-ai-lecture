@@ -62,7 +62,7 @@ export const slide: Slide = {
             src="/offense/mayhem.jpg"
             alt="Mayhem, the Cyber Reasoning System that won CGC 2016 (illustration: Sean McCabe, IEEE Spectrum)"
             className="block w-full rounded-sm object-cover flex-1"
-            loading="lazy"
+
           />
           <figcaption className="text-xs text-muted-foreground text-center mt-2">
             Mayhem &middot; ForAllSecure &middot;{" "}

@@ -60,7 +60,7 @@ export const slide: Slide = {
             src="/offense/mythos-firefox.png"
             alt="Chart: Firefox 147 JS shell exploitation success by model. Sonnet 4.6: 4.4%. Opus 4.6: 14.4%. Mythos Preview: 72.4% successful exploit plus 11.6% register control."
             className="block w-full rounded-sm bg-white"
-            loading="lazy"
+
           />
           <figcaption className="text-xs text-muted-foreground leading-snug">
             Mythos Preview wrote working Firefox JS shell exploits in{" "}

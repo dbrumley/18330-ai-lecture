@@ -35,7 +35,7 @@ export const slide: Slide = {
           className="group relative flex items-center gap-3 rounded-md border border-border bg-card p-3 hover:border-accent-teal transition-colors"
         >
           <div className="relative overflow-hidden rounded-sm shrink-0 w-24 aspect-video border border-border">
-            <img src={THUMB_URL} alt="3Blue1Brown thumbnail" className="block w-full h-full object-cover" loading="lazy" />
+            <img src={THUMB_URL} alt="3Blue1Brown thumbnail" className="block w-full h-full object-cover" />
             <div className="absolute inset-0 bg-black/30" />
             <div className="absolute inset-0 flex items-center justify-center">
               <div className="flex items-center justify-center h-7 w-7 rounded-full bg-accent-red shadow-md transition-transform group-hover:scale-110">

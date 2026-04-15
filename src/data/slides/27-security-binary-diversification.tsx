@@ -56,7 +56,7 @@ export const slide: Slide = {
             src="/binary/misclass-results.png"
             alt="Bar chart: Random baseline ~0% misclassification; IPR+Disp-5 and Kreuk-5 both ~100% across Avast, Endgame, and MalConv."
             className="block w-full rounded-sm bg-white p-2"
-            loading="lazy"
+
           />
           <figcaption className="text-xs text-muted-foreground leading-snug">
             Strongest variant hits <strong className="text-accent-red">~100%</strong> evasion on

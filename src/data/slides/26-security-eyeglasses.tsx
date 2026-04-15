@@ -34,7 +34,7 @@ export const slide: Slide = {
             src="/eyeglass/mahmood-correct.png"
             alt="Mahmood correctly classified by the face recognizer"
             className="block w-full rounded-sm"
-            loading="lazy"
+
           />
           <figcaption className="text-center text-sm mt-2">
             <span className="text-muted-foreground">Classifier says:</span>{" "}
@@ -54,7 +54,7 @@ export const slide: Slide = {
             src="/eyeglass/mahmood-adversarial.png"
             alt="Mahmood misclassified as ariel after wearing adversarial eyeglass frames"
             className="block w-full rounded-sm"
-            loading="lazy"
+
           />
           <figcaption className="text-center text-sm mt-2">
             <span className="text-muted-foreground">Classifier says:</span>{" "}

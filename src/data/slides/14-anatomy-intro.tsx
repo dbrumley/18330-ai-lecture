@@ -51,7 +51,7 @@ export const slide: Slide = {
             src={THUMB_URL}
             alt="Video thumbnail"
             className="block w-full h-auto"
-            loading="lazy"
+
           />
 
           {/* dark gradient for contrast */}

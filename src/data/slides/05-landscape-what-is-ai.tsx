@@ -72,7 +72,7 @@ export const slide: Slide = {
             src="/landscape/russell-norvig.jpg"
             alt="Russell &amp; Norvig, Artificial Intelligence: A Modern Approach"
             className="h-20 w-auto rounded-sm shadow-sm shrink-0"
-            loading="lazy"
+
           />
           <div className="min-w-0">
             <div className="text-[10px] font-bold uppercase tracking-widest text-accent-blue">
