@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>AI Security</title>
+  <!-- Shield body in the deck's primary accent-blue -->
+  <path d="M32 4 L56 12 L56 32 C56 48 44 58 32 60 C20 58 8 48 8 32 L8 12 Z" fill="#569cd6"/>
+  <!-- AI monogram -->
+  <text x="32" y="41"
+        text-anchor="middle"
+        font-family="system-ui, -apple-system, 'Segoe UI', sans-serif"
+        font-size="22"
+        font-weight="700"
+        letter-spacing="0.5"
+        fill="#ffffff">AI</text>
+</svg>
