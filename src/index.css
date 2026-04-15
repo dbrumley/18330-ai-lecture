@@ -60,6 +60,16 @@
 
 /* Light theme */
 :root {
+    /* Accent overrides for light mode — darker variants of the Dark+ palette
+       so they stay readable on a white background. Dark mode re-asserts the
+       original values below. */
+    --color-accent-blue: #0066b8;
+    --color-accent-teal: #087b6d;
+    --color-accent-red: #c62828;
+    --color-accent-yellow: #a37200;
+    --color-accent-purple: #7b1fa2;
+    --color-accent-green: #2e7d32;
+
     --background: #ffffff;
     --foreground: #1e1e1e;
     --card: #f3f3f3;
@@ -96,6 +106,15 @@
 
 /* Dark theme — VS Code Dark+, tuned for projector readability */
 .dark {
+    /* Re-assert the Dark+ accents (the @theme defaults). Keeps dark-mode
+       colors unchanged from before; the light overrides above don't leak. */
+    --color-accent-blue: #569cd6;
+    --color-accent-teal: #4ec9b0;
+    --color-accent-red: #f44747;
+    --color-accent-yellow: #dcdcaa;
+    --color-accent-purple: #c586c0;
+    --color-accent-green: #6bcf5f;
+
     --background: #1d2127;
     --foreground: #e0e0e0;
     --card: #2a3038;

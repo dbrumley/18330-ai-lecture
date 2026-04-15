@@ -1,8 +1,16 @@
 import { useState, useEffect, useCallback } from "react";
 import { Button } from "@/components/ui/button";
-import { ChevronLeft, ChevronRight, Printer, StickyNote } from "lucide-react";
+import {
+  ChevronLeft,
+  ChevronRight,
+  Moon,
+  Printer,
+  StickyNote,
+  Sun,
+} from "lucide-react";
 import type { Slide } from "@/types/slides";
 import { RevealContext } from "@/components/reveal";
+import { useTheme } from "@/components/theme-provider";
 import {
   SECTIONS,
   isSectionDivider,
@@ -23,6 +31,42 @@ function SectionChip({ slideId }: { slideId: number }) {
       <span className="text-muted-foreground">·</span>
       <span className={`uppercase ${meta.colorClass}`}>{meta.label}</span>
     </div>
+  );
+}
+
+function ThemeToggle() {
+  const { theme, setTheme } = useTheme();
+  // We need the *resolved* theme to show the right icon. Observe the `.dark`
+  // class on <html> so we pick up explicit and system changes alike.
+  const [isDark, setIsDark] = useState(() =>
+    typeof document !== "undefined"
+      ? document.documentElement.classList.contains("dark")
+      : false,
+  );
+
+  useEffect(() => {
+    const root = document.documentElement;
+    const update = () => setIsDark(root.classList.contains("dark"));
+    update();
+    const observer = new MutationObserver(update);
+    observer.observe(root, { attributes: true, attributeFilter: ["class"] });
+    return () => observer.disconnect();
+  }, [theme]);
+
+  const Icon = isDark ? Sun : Moon;
+  const label = isDark ? "Switch to light mode" : "Switch to dark mode";
+
+  return (
+    <Button
+      variant="ghost"
+      size="sm"
+      onClick={() => setTheme(isDark ? "light" : "dark")}
+      aria-label={label}
+      title={label}
+      className="h-6 px-2 text-sm text-muted-foreground hover:text-foreground"
+    >
+      <Icon className="h-4 w-4" />
+    </Button>
   );
 }
 
@@ -215,6 +259,7 @@ export function Presentation({ slides }: PresentationProps) {
           </span>
 
           <div className="flex items-center gap-1">
+            <ThemeToggle />
             <Button
               variant="ghost"
               size="sm"
