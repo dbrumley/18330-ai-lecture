@@ -1,0 +1,63 @@
+import type { Slide } from "@/types/slides";
+
+export const slide: Slide = {
+  id: 7,
+  title: "Symbolic Reasoning",
+  content: (
+    <div className="flex h-full flex-col gap-5">
+      <h2 className="text-5xl font-bold tracking-tight">Symbolic Reasoning</h2>
+
+      <div className="rounded-md border border-border bg-card p-5">
+        <p className="text-xl leading-snug">
+          <span className="font-semibold text-accent-blue">Core idea:</span>{" "}
+          explicitly represent knowledge and rules.
+        </p>
+      </div>
+
+      <div className="grid grid-cols-2 gap-4">
+        <div className="rounded-md border border-border bg-card p-5 space-y-3">
+          <h3 className="text-lg font-semibold">
+            Representation <span className="text-sm font-normal text-muted-foreground">&mdash; how knowledge is encoded</span>
+          </h3>
+          <ul className="text-base space-y-1.5 list-disc list-outside pl-6 marker:text-accent-blue">
+            <li><strong>Ontologies</strong> &mdash; concepts and relations</li>
+            <li><strong>Knowledge graphs</strong> &mdash; entities linked by typed edges</li>
+            <li><strong>Description logics</strong> &mdash; formal class hierarchies</li>
+          </ul>
+        </div>
+
+        <div className="rounded-md border border-border bg-card p-5 space-y-3">
+          <h3 className="text-lg font-semibold">
+            Inference <span className="text-sm font-normal text-muted-foreground">&mdash; how conclusions are derived</span>
+          </h3>
+          <ul className="text-base space-y-1.5 list-disc list-outside pl-6 marker:text-accent-blue">
+            <li><strong>Forward / backward chaining</strong> &mdash; rule engines (if X then Y)</li>
+            <li><strong>Resolution</strong> &mdash; Prolog-style logic programming</li>
+            <li><strong>SAT / SMT solvers</strong> &mdash; constraint satisfaction</li>
+          </ul>
+        </div>
+      </div>
+
+      <div className="grid grid-cols-2 gap-4 mt-auto">
+        <div className="rounded-md border-l-4 border-accent-teal bg-card p-4">
+          <div className="text-sm font-bold uppercase tracking-wide text-accent-teal mb-1">Strength</div>
+          <p className="text-base">Interpretability, guarantees</p>
+        </div>
+        <div className="rounded-md border-l-4 border-accent-red bg-card p-4">
+          <div className="text-sm font-bold uppercase tracking-wide text-accent-red mb-1">Weakness</div>
+          <p className="text-base">Hard to scale, brittle knowledge engineering</p>
+        </div>
+      </div>
+    </div>
+  ),
+  notes: (
+    <div className="space-y-3">
+      <p>
+        Symbolic AI isn&rsquo;t historical. It&rsquo;s still how formal verification, theorem
+        provers, and SAT/SMT solvers work. SMT comes back in section 2 for constraint-based
+        exploit generation and symbolic execution. Neuro-symbolic systems (LLMs calling solvers
+        as tools) return on the Hybrid slide.
+      </p>
+    </div>
+  ),
+};

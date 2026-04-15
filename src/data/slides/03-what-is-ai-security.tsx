@@ -1,4 +1,4 @@
-import { Layers, Shield, Crosshair } from "lucide-react";
+import { Layers, Network, Shield, Crosshair } from "lucide-react";
 import type { Slide } from "@/types/slides";
 
 export const slide: Slide = {
@@ -8,94 +8,76 @@ export const slide: Slide = {
     <div className="flex h-full flex-col justify-center gap-8">
       <h2 className="text-5xl font-bold tracking-tight">Today's Agenda</h2>
 
-      <div className="grid grid-cols-3 gap-5">
+      <div className="grid grid-cols-4 gap-4">
         {/* Section 1: The Landscape */}
-        <div className="rounded-md border border-border bg-card p-6 flex flex-col gap-4">
-          <Layers className="h-7 w-7 text-accent-blue mb-1" />
+        <div className="rounded-md border border-border bg-card p-5 flex flex-col gap-3">
+          <Layers className="h-6 w-6 text-accent-blue" />
           <div className="flex items-center gap-2">
-            <span className="text-xl font-bold text-accent-blue">01</span>
-            <h3 className="text-xl font-semibold">The AI Landscape</h3>
+            <span className="text-lg font-bold text-accent-blue">01</span>
+            <h3 className="text-lg font-semibold">The AI Landscape</h3>
           </div>
-          <p className="text-base text-muted-foreground">
-            Understanding the systems we need to secure
+          <p className="text-sm text-muted-foreground">
+            What AI actually is
           </p>
-          <ul className="text-base space-y-2 ml-1">
-            <li className="flex items-start gap-2">
-              <span className="text-muted-foreground mt-1.5">&#8226;</span>
-              Classic ML &amp; deep learning
-            </li>
-            <li className="flex items-start gap-2">
-              <span className="text-muted-foreground mt-1.5">&#8226;</span>
-              Generative AI &amp; LLMs
-            </li>
-            <li className="flex items-start gap-2">
-              <span className="text-muted-foreground mt-1.5">&#8226;</span>
-              Agents &amp; tool use
-            </li>
-            <li className="flex items-start gap-2">
-              <span className="text-muted-foreground mt-1.5">&#8226;</span>
-              Full systems &amp; pipelines
-            </li>
+          <ul className="text-sm space-y-1.5 list-disc list-outside pl-5 marker:text-accent-blue">
+            <li>Mechanisms: ML, symbolic, probabilistic</li>
+            <li>Search &amp; optimization</li>
+            <li>Hybrid systems</li>
+            <li>How we got here</li>
           </ul>
         </div>
 
-        {/* Section 2: AI for Security */}
-        <div className="rounded-md border border-border bg-card p-6 flex flex-col gap-4">
-          <Shield className="h-7 w-7 text-accent-teal mb-1" />
+        {/* Section 2: Anatomy */}
+        <div className="rounded-md border border-border bg-card p-5 flex flex-col gap-3">
+          <Network className="h-6 w-6 text-accent-teal" />
           <div className="flex items-center gap-2">
-            <span className="text-xl font-bold text-accent-teal">02</span>
-            <h3 className="text-xl font-semibold">AI for Security</h3>
+            <span className="text-lg font-bold text-accent-teal">02</span>
+            <h3 className="text-lg font-semibold">Anatomy of Modern AI</h3>
           </div>
-          <p className="text-base text-muted-foreground">
-            The attack surface of AI-powered systems
+          <p className="text-sm text-muted-foreground">
+            The concrete moving parts
           </p>
-          <ul className="text-base space-y-2 ml-1">
-            <li className="flex items-start gap-2">
-              <span className="text-muted-foreground mt-1.5">&#8226;</span>
-              Training &amp; data pipelines
-            </li>
-            <li className="flex items-start gap-2">
-              <span className="text-muted-foreground mt-1.5">&#8226;</span>
-              Prompt &amp; input handling
-            </li>
-            <li className="flex items-start gap-2">
-              <span className="text-muted-foreground mt-1.5">&#8226;</span>
-              Tool &amp; function calling
-            </li>
-            <li className="flex items-start gap-2">
-              <span className="text-muted-foreground mt-1.5">&#8226;</span>
-              System integration &amp; deployment
-            </li>
+          <ul className="text-sm space-y-1.5 list-disc list-outside pl-5 marker:text-accent-blue">
+            <li>Training stack</li>
+            <li>Context window</li>
+            <li>Tools &amp; function calling</li>
+            <li>Agents</li>
           </ul>
         </div>
 
-        {/* Section 3: Deep Dives */}
-        <div className="rounded-md border border-border bg-card p-6 flex flex-col gap-4">
-          <Crosshair className="h-7 w-7 text-accent-red mb-1" />
+        {/* Section 3: AI Security */}
+        <div className="rounded-md border border-border bg-card p-5 flex flex-col gap-3">
+          <Shield className="h-6 w-6 text-accent-red" />
           <div className="flex items-center gap-2">
-            <span className="text-xl font-bold text-accent-red">03</span>
-            <h3 className="text-xl font-semibold">Deep Dives</h3>
+            <span className="text-lg font-bold text-accent-red">03</span>
+            <h3 className="text-lg font-semibold">AI for Security</h3>
           </div>
-          <p className="text-base text-muted-foreground">
-            Hands-on with real attack and defense scenarios
+          <p className="text-sm text-muted-foreground">
+            The attack surface
           </p>
-          <ul className="text-base space-y-2 ml-1">
-            <li className="flex items-start gap-2">
-              <span className="text-muted-foreground mt-1.5">&#8226;</span>
-              Attacks on training
-            </li>
-            <li className="flex items-start gap-2">
-              <span className="text-muted-foreground mt-1.5">&#8226;</span>
-              Agentic vulnerability discovery
-            </li>
-            <li className="flex items-start gap-2">
-              <span className="text-muted-foreground mt-1.5">&#8226;</span>
-              Agentic exploitation
-            </li>
-            <li className="flex items-start gap-2">
-              <span className="text-muted-foreground mt-1.5">&#8226;</span>
-              Agentic pentesting
-            </li>
+          <ul className="text-sm space-y-1.5 list-disc list-outside pl-5 marker:text-accent-blue">
+            <li>Threat models</li>
+            <li>Attacks on training &amp; data</li>
+            <li>Attacks on context, tools, agents</li>
+            <li>Defenses</li>
+          </ul>
+        </div>
+
+        {/* Section 4: Deep Dives */}
+        <div className="rounded-md border border-border bg-card p-5 flex flex-col gap-3">
+          <Crosshair className="h-6 w-6 text-accent-yellow" />
+          <div className="flex items-center gap-2">
+            <span className="text-lg font-bold text-accent-yellow">04</span>
+            <h3 className="text-lg font-semibold">Deep Dives</h3>
+          </div>
+          <p className="text-sm text-muted-foreground">
+            Real attack and defense scenarios
+          </p>
+          <ul className="text-sm space-y-1.5 list-disc list-outside pl-5 marker:text-accent-blue">
+            <li>Attacks on training</li>
+            <li>Agentic vulnerability discovery</li>
+            <li>Agentic exploitation</li>
+            <li>Agentic pentesting</li>
           </ul>
         </div>
       </div>
@@ -104,14 +86,10 @@ export const slide: Slide = {
   notes: (
     <div className="space-y-3">
       <p>
-        The three sections build on each other: first we understand what AI systems look like today
-        (the landscape), then we map out where security matters across those systems (AI for security),
-        and finally we go deep on the most impactful and rapidly evolving areas (deep dives).
-      </p>
-      <p>
-        The deep dives are where students will get hands-on. Agentic vulnerability discovery and
-        exploitation are emerging areas where AI models like Mythos are already finding real zero-days —
-        this is the frontier of AI security and where the field is moving fastest.
+        Section 1 is taxonomic context. Section 2 drops down to the concrete anatomy of LLM
+        systems so the security discussion has something to attach to. Section 3 uses that
+        anatomy to walk the attack surface. Section 4 is where students get hands-on with
+        agentic attack and defense.
       </p>
     </div>
   ),
