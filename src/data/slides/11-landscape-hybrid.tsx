@@ -1,3 +1,4 @@
+import { HybridIcon } from "@/components/mechanism-icons";
 import type { Slide } from "@/types/slides";
 
 export const slide: Slide = {
@@ -5,7 +6,10 @@ export const slide: Slide = {
   title: "Hybrid Approaches",
   content: (
     <div className="flex h-full flex-col gap-6">
-      <h2 className="text-5xl font-bold tracking-tight">Hybrid Approaches</h2>
+      <div className="flex items-center gap-4">
+        <HybridIcon className="h-12 w-16 text-accent-blue shrink-0" />
+        <h2 className="text-5xl font-bold tracking-tight">Hybrid Approaches</h2>
+      </div>
 
       <div className="rounded-md border border-border bg-card p-5 space-y-3">
         <p className="text-xl leading-snug">
@@ -22,7 +26,7 @@ export const slide: Slide = {
         <h3 className="text-xl font-semibold">Examples</h3>
         <ul className="text-lg space-y-1.5 list-disc list-outside pl-7 marker:text-accent-blue">
           <li><strong>LLM + tools</strong> (the &ldquo;Advisor&rdquo; architecture)</li>
-          <li><strong>Retrieval-Augmented Generation</strong> (RAG)</li>
+          <li><strong>Retrieval-Augmented Generation</strong> (RAG) &mdash; fetch relevant documents, paste them into the prompt</li>
           <li><strong>LLM + symbolic reasoning / constraints</strong></li>
           <li><strong>Agents with planners + memory</strong></li>
         </ul>

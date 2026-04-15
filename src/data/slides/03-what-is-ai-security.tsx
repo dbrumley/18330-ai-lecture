@@ -63,21 +63,20 @@ export const slide: Slide = {
           </ul>
         </div>
 
-        {/* Section 4: Deep Dives */}
+        {/* Section 4: Offense Using AI */}
         <div className="rounded-md border border-border bg-card p-5 flex flex-col gap-3">
           <Crosshair className="h-6 w-6 text-accent-yellow" />
           <div className="flex items-center gap-2">
             <span className="text-lg font-bold text-accent-yellow">04</span>
-            <h3 className="text-lg font-semibold">Deep Dives</h3>
+            <h3 className="text-lg font-semibold">Offense Using AI</h3>
           </div>
           <p className="text-sm text-muted-foreground">
-            Real attack and defense scenarios
+            AI wielded <em>for</em> security, not just attacked
           </p>
           <ul className="text-sm space-y-1.5 list-disc list-outside pl-5 marker:text-accent-blue">
-            <li>Attacks on training</li>
-            <li>Agentic vulnerability discovery</li>
-            <li>Agentic exploitation</li>
-            <li>Agentic pentesting</li>
+            <li>DARPA Cyber Grand Challenge (CGC)</li>
+            <li>DARPA AI Cyber Challenge (AIxCC)</li>
+            <li>A new market emerging</li>
           </ul>
         </div>
       </div>

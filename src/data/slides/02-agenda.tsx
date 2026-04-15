@@ -51,6 +51,9 @@ export const slide: Slide = {
                 startAngle={90}
                 endAngle={-270}
                 strokeWidth={0}
+                isAnimationActive
+                animationBegin={0}
+                animationDuration={1200}
               >
                 <Cell fill="var(--color-filled)" />
                 <Cell fill="var(--color-empty)" />
@@ -85,6 +88,9 @@ export const slide: Slide = {
                 startAngle={90}
                 endAngle={-270}
                 strokeWidth={0}
+                isAnimationActive
+                animationBegin={0}
+                animationDuration={1200}
               >
                 <Cell fill="var(--color-filled)" />
                 <Cell fill="var(--color-empty)" />
@@ -111,7 +117,13 @@ export const slide: Slide = {
         <div className="rounded-md border border-border bg-card p-5 flex flex-col items-center text-center">
           <ChartContainer config={barConfig} className="h-[120px] w-[140px]">
             <BarChart data={barData} barGap={8}>
-              <Bar dataKey="score" radius={[4, 4, 0, 0]}>
+              <Bar
+                dataKey="score"
+                radius={[4, 4, 0, 0]}
+                isAnimationActive
+                animationBegin={0}
+                animationDuration={1200}
+              >
                 {barData.map((entry, index) => (
                   <Cell
                     key={entry.year}

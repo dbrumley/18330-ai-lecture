@@ -1,3 +1,4 @@
+import { ReasoningIcon } from "@/components/mechanism-icons";
 import type { Slide } from "@/types/slides";
 
 export const slide: Slide = {
@@ -5,7 +6,10 @@ export const slide: Slide = {
   title: "Symbolic Reasoning",
   content: (
     <div className="flex h-full flex-col gap-5">
-      <h2 className="text-5xl font-bold tracking-tight">Symbolic Reasoning</h2>
+      <div className="flex items-center gap-4">
+        <ReasoningIcon className="h-12 w-16 text-accent-blue shrink-0" />
+        <h2 className="text-5xl font-bold tracking-tight">Symbolic Reasoning</h2>
+      </div>
 
       <div className="rounded-md border border-border bg-card p-5">
         <p className="text-xl leading-snug">

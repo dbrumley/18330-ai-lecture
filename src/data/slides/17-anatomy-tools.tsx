@@ -1,7 +1,7 @@
 import type { Slide } from "@/types/slides";
 
 export const slide: Slide = {
-  id: 16,
+  id: 17,
   title: "Tools & Function Calling",
   content: (
     <div className="flex h-full flex-col gap-5">
@@ -27,6 +27,10 @@ export const slide: Slide = {
             <li>Result is appended back into the context</li>
             <li>Model continues generation with the new result visible</li>
           </ol>
+          <p className="text-xs text-muted-foreground pt-1 border-t border-border">
+            Implementations: OpenAI function calling, Anthropic tool use,{" "}
+            <strong className="text-foreground">MCP</strong> (Model Context Protocol).
+          </p>
         </div>
 
         <div className="rounded-md border border-border bg-card p-5 space-y-3">

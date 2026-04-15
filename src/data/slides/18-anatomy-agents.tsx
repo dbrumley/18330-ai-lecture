@@ -1,7 +1,7 @@
 import type { Slide } from "@/types/slides";
 
 export const slide: Slide = {
-  id: 17,
+  id: 18,
   title: "Agents",
   content: (
     <div className="flex h-full flex-col gap-5">
@@ -40,6 +40,20 @@ export const slide: Slide = {
             <li><strong>Planner</strong> (optional) &mdash; external task decomposition</li>
           </ul>
         </div>
+      </div>
+
+      <div className="rounded-md border-l-4 border-accent-blue bg-card p-4">
+        <div className="text-sm font-bold uppercase tracking-wide text-accent-blue mb-1">
+          Permission gate <span className="text-muted-foreground font-normal normal-case tracking-normal">&mdash; the autonomy dial</span>
+        </div>
+        <p className="text-base leading-snug">
+          Before each tool call the host can pause and ask the user to approve. Fine-grained per
+          call (high friction, high safety) vs session-wide (low friction, trust the model).
+          <span className="text-muted-foreground">
+            {" "}Examples: Claude Code before <code className="font-mono">bash</code> or file
+            edits, ChatGPT Operator before form submits, Cursor before writes.
+          </span>
+        </p>
       </div>
 
       <div className="grid grid-cols-2 gap-4 mt-auto">
