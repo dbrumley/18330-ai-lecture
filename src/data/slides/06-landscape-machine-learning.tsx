@@ -10,7 +10,7 @@ const THUMB_URL = `https://img.youtube.com/vi/${VIDEO_ID}/maxresdefault.jpg`;
 export const slide: Slide = {
   id: 6,
   title: "Machine Learning",
-  reveals: 3,
+  reveals: 4,
   content: (
     <div className="flex h-full flex-col gap-5">
       <div className="flex items-center gap-4">
@@ -96,6 +96,23 @@ export const slide: Slide = {
           <div className="text-sm font-bold uppercase tracking-wide text-accent-red mb-1">Weakness</div>
           <p className="text-base">Brittle reasoning, hallucinations, lack of guarantees</p>
         </div>
+      </Reveal>
+
+      <Reveal step={4}>
+        <a
+          href="https://arxiv.org/abs/1412.6572"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="group flex items-baseline gap-3 rounded-md border border-border bg-card p-3 hover:border-accent-red transition-colors"
+        >
+          <span className="text-xs font-bold uppercase tracking-wide text-accent-red shrink-0">
+            Security example
+          </span>
+          <span className="text-sm leading-snug">
+            <strong>Adversarial examples</strong> &mdash; imperceptible perturbations that flip classifier outputs{" "}
+            <span className="text-muted-foreground font-mono text-xs">(Goodfellow et&nbsp;al., FGSM, ICLR&thinsp;&rsquo;15) &rarr;</span>
+          </span>
+        </a>
       </Reveal>
     </div>
   ),

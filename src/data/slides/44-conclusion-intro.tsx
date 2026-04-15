@@ -1,4 +1,4 @@
-import type { Slide } from "@/types/slides";
+import type { Slide } from "@/types/slides"
 
 export const slide: Slide = {
   id: 44,
@@ -15,12 +15,12 @@ export const slide: Slide = {
       </div>
 
       <div className="space-y-3">
-        <div className="text-sm font-mono uppercase tracking-widest text-muted-foreground">
+        <div className="font-mono text-sm tracking-widest text-muted-foreground uppercase">
           All five sections complete
         </div>
         <h2 className="text-7xl font-bold tracking-tight">In Closing</h2>
-        <p className="text-xl text-muted-foreground max-w-2xl">
-          One take-away, one invitation, and a thank-you.
+        <p className="max-w-2xl text-xl text-muted-foreground">
+          The one thing to take away if nothing else.
         </p>
       </div>
 
@@ -36,9 +36,9 @@ export const slide: Slide = {
   notes: (
     <div className="space-y-3">
       <p>
-        Transition beat before the TL;DR. Take a breath, let the topical content settle,
-        signal to the room that we&rsquo;re wrapping up.
+        Transition beat before the TL;DR. Take a breath, let the topical content
+        settle, signal to the room that we&rsquo;re wrapping up.
       </p>
     </div>
   ),
-};
+}

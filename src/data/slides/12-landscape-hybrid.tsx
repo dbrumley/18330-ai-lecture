@@ -39,6 +39,21 @@ export const slide: Slide = {
           <strong>unreliable models</strong>.
         </p>
       </div>
+
+      <a
+        href="https://sites.cs.ucsb.edu/~chris/research/doc/ndss16_driller.pdf"
+        target="_blank"
+        rel="noopener noreferrer"
+        className="group flex items-baseline gap-3 rounded-md border border-border bg-card p-3 hover:border-accent-red transition-colors"
+      >
+        <span className="text-xs font-bold uppercase tracking-wide text-accent-red shrink-0">
+          Security example
+        </span>
+        <span className="text-sm leading-snug">
+          <strong>Driller</strong> &mdash; fuzzing (search) + concolic execution (symbolic) for deeper vuln discovery{" "}
+          <span className="text-muted-foreground font-mono text-xs">(Stephens et&nbsp;al., NDSS&thinsp;&rsquo;16) &rarr;</span>
+        </span>
+      </a>
     </div>
   ),
   notes: (

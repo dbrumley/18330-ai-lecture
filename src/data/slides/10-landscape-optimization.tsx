@@ -5,7 +5,7 @@ import type { Slide } from "@/types/slides";
 export const slide: Slide = {
   id: 10,
   title: "Optimization",
-  reveals: 3,
+  reveals: 4,
   content: (
     <div className="flex h-full flex-col gap-5">
       <div className="flex items-center gap-4">
@@ -59,6 +59,23 @@ export const slide: Slide = {
           <div className="text-sm font-bold uppercase tracking-wide text-accent-red mb-1">Weakness</div>
           <p className="text-base">Requires well-defined objectives</p>
         </div>
+      </Reveal>
+
+      <Reveal step={4}>
+        <a
+          href="https://arxiv.org/abs/1706.06083"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="group flex items-baseline gap-3 rounded-md border border-border bg-card p-3 hover:border-accent-red transition-colors"
+        >
+          <span className="text-xs font-bold uppercase tracking-wide text-accent-red shrink-0">
+            Security example
+          </span>
+          <span className="text-sm leading-snug">
+            <strong>Adversarial training (PGD)</strong> &mdash; attack and defense as min-max optimization over the loss{" "}
+            <span className="text-muted-foreground font-mono text-xs">(Madry et&nbsp;al., ICLR&thinsp;&rsquo;18) &rarr;</span>
+          </span>
+        </a>
       </Reveal>
     </div>
   ),

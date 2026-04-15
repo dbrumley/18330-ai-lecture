@@ -23,6 +23,7 @@ export const slide: Slide = {
         <li>DARPA Cyber Grand Challenge (CGC, 2016)</li>
         <li>DARPA AI Cyber Challenge (AIxCC, 2023&ndash;2025)</li>
         <li>Rise of a new market &mdash; AI-powered offensive security</li>
+        <li>Mythos &mdash; the capability frontier</li>
       </ul>
     </div>
   ),
