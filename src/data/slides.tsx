@@ -37,8 +37,15 @@ import { slide as slide34 } from "./slides/34-offense-intro";
 import { slide as slide35 } from "./slides/35-offense-cgc";
 import { slide as slide36 } from "./slides/36-offense-aixcc";
 import { slide as slide37 } from "./slides/37-offense-new-market";
-import { slide as slide38 } from "./slides/38-tldr";
-import { slide as slide39 } from "./slides/39-closing";
+import { slide as slide38 } from "./slides/38-offense-mythos";
+import { slide as slide39 } from "./slides/39-defense-intro";
+import { slide as slide40 } from "./slides/40-defense-autonomous";
+import { slide as slide41 } from "./slides/41-defense-soc";
+import { slide as slide42 } from "./slides/42-defense-slop";
+import { slide as slide43 } from "./slides/43-defense-compliance";
+import { slide as slide44 } from "./slides/44-conclusion-intro";
+import { slide as slide45 } from "./slides/45-tldr";
+import { slide as slide46 } from "./slides/46-closing";
 
 export const slides: Slide[] = [
   slide01,
@@ -80,4 +87,11 @@ export const slides: Slide[] = [
   slide37,
   slide38,
   slide39,
+  slide40,
+  slide41,
+  slide42,
+  slide43,
+  slide44,
+  slide45,
+  slide46,
 ];

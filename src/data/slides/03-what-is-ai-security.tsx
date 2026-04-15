@@ -1,79 +1,119 @@
-import { Layers, Network, Shield, Crosshair } from "lucide-react"
-import type { Slide } from "@/types/slides"
+import { Crosshair, Layers, Network, Shield, ShieldCheck } from "lucide-react";
+import type { LucideIcon } from "lucide-react";
+import type { Slide } from "@/types/slides";
+
+type AgendaCard = {
+  Icon: LucideIcon;
+  number: string;
+  title: string;
+  subtitle: string;
+  bullets: string[];
+  color: string;
+};
+
+const foundations: AgendaCard[] = [
+  {
+    Icon: Layers,
+    number: "01",
+    title: "The AI Landscape",
+    subtitle: "What AI actually is",
+    bullets: [
+      "Mechanisms: ML, symbolic, probabilistic",
+      "Search, optimization, physical",
+      "Hybrid systems, history",
+    ],
+    color: "text-accent-blue",
+  },
+  {
+    Icon: Network,
+    number: "02",
+    title: "AI Anatomy",
+    subtitle: "The concrete moving parts",
+    bullets: [
+      "Training stack",
+      "Context window",
+      "Tools & function calling",
+      "Agents",
+    ],
+    color: "text-accent-teal",
+  },
+  {
+    Icon: Shield,
+    number: "03",
+    title: "Securing AI",
+    subtitle: "Attack surface, and how to defend it",
+    bullets: [
+      "Threat models",
+      "Attacks on training, prompts, tools, agents",
+      "Defenses",
+    ],
+    color: "text-accent-red",
+  },
+];
+
+const applications: AgendaCard[] = [
+  {
+    Icon: Crosshair,
+    number: "04",
+    title: "Offense Using AI",
+    subtitle: "AI wielded by attackers",
+    bullets: ["DARPA CGC & AIxCC", "A new market emerging"],
+    color: "text-accent-yellow",
+  },
+  {
+    Icon: ShieldCheck,
+    number: "05",
+    title: "Defense Using AI",
+    subtitle: "AI wielded by defenders",
+    bullets: [
+      "Autonomous defenders",
+      "AI in the SOC",
+      "Compliance & governance",
+    ],
+    color: "text-accent-green",
+  },
+];
+
+function AgendaTile({ card }: { card: AgendaCard }) {
+  const Icon = card.Icon;
+  return (
+    <div className="flex flex-col gap-3 rounded-md border border-border bg-card p-5">
+      <Icon className={`h-6 w-6 ${card.color}`} />
+      <div className="flex items-center gap-2">
+        <span className={`text-lg font-bold ${card.color}`}>{card.number}</span>
+        <h3 className="text-lg font-semibold leading-tight">{card.title}</h3>
+      </div>
+      <p className="text-sm text-muted-foreground">{card.subtitle}</p>
+      <ul className="list-outside list-disc space-y-1.5 pl-5 text-sm marker:text-accent-blue">
+        {card.bullets.map((b) => (
+          <li key={b}>{b}</li>
+        ))}
+      </ul>
+    </div>
+  );
+}
 
 export const slide: Slide = {
   id: 3,
   title: "Today's Agenda",
   content: (
-    <div className="flex h-full flex-col justify-center gap-8">
+    <div className="flex h-full flex-col justify-center gap-6">
       <h2 className="text-5xl font-bold tracking-tight">Today's Agenda</h2>
 
-      <div className="grid grid-cols-4 gap-4">
-        {/* Section 1: The Landscape */}
-        <div className="flex flex-col gap-3 rounded-md border border-border bg-card p-5">
-          <Layers className="h-6 w-6 text-accent-blue" />
-          <div className="flex items-center gap-2">
-            <span className="text-lg font-bold text-accent-blue">01</span>
-            <h3 className="text-lg font-semibold">The AI Landscape</h3>
-          </div>
-          <p className="text-sm text-muted-foreground">What AI actually is</p>
-          <ul className="list-outside list-disc space-y-1.5 pl-5 text-sm marker:text-accent-blue">
-            <li>Mechanisms: ML, symbolic, probabilistic</li>
-            <li>Search &amp; optimization</li>
-            <li>Hybrid systems</li>
-            <li>How we got here</li>
-          </ul>
-        </div>
+      {/* Row 1: foundations (3 cards) */}
+      <div className="grid grid-cols-3 gap-4">
+        {foundations.map((c) => (
+          <AgendaTile key={c.number} card={c} />
+        ))}
+      </div>
 
-        {/* Section 2: Anatomy */}
-        <div className="flex flex-col gap-3 rounded-md border border-border bg-card p-5">
-          <Network className="h-6 w-6 text-accent-teal" />
-          <div className="flex items-center gap-2">
-            <span className="text-lg font-bold text-accent-teal">02</span>
-            <h3 className="text-lg font-semibold">AI Anatomy</h3>
-          </div>
-          <p className="text-sm text-muted-foreground">
-            The concrete moving parts
-          </p>
-          <ul className="list-outside list-disc space-y-1.5 pl-5 text-sm marker:text-accent-blue">
-            <li>Training stack</li>
-            <li>Context window</li>
-            <li>Tools &amp; function calling</li>
-            <li>Agents</li>
-          </ul>
+      {/* Row 2: applications (2 cards, centered via grid-cols-6 trick) */}
+      <div className="grid grid-cols-6 gap-4">
+        <div className="col-span-2 col-start-2">
+          <AgendaTile card={applications[0]} />
         </div>
-
-        {/* Section 3: AI Security */}
-        <div className="flex flex-col gap-3 rounded-md border border-border bg-card p-5">
-          <Shield className="h-6 w-6 text-accent-red" />
-          <div className="flex items-center gap-2">
-            <span className="text-lg font-bold text-accent-red">03</span>
-            <h3 className="text-lg font-semibold">AI for Security</h3>
-          </div>
-          <p className="text-sm text-muted-foreground">The attack surface</p>
-          <ul className="list-outside list-disc space-y-1.5 pl-5 text-sm marker:text-accent-blue">
-            <li>Threat models</li>
-            <li>Attacks on training &amp; data</li>
-            <li>Attacks on context, tools, agents</li>
-            <li>Defenses</li>
-          </ul>
-        </div>
-
-        {/* Section 4: Offense Using AI */}
-        <div className="flex flex-col gap-3 rounded-md border border-border bg-card p-5">
-          <Crosshair className="h-6 w-6 text-accent-yellow" />
-          <div className="flex items-center gap-2">
-            <span className="text-lg font-bold text-accent-yellow">04</span>
-            <h3 className="text-lg font-semibold">Offense Using AI</h3>
-          </div>
-          <p className="text-sm text-muted-foreground">
-            AI wielded <em>for</em> security, not just attacked
-          </p>
-          <ul className="list-outside list-disc space-y-1.5 pl-5 text-sm marker:text-accent-blue">
-            <li>DARPA Cyber Grand Challenge (CGC)</li>
-            <li>DARPA AI Cyber Challenge (AIxCC)</li>
-            <li>A new market emerging</li>
-          </ul>
+        <div className="col-span-2">
+          <AgendaTile card={applications[1]} />
         </div>
       </div>
     </div>
@@ -81,12 +121,11 @@ export const slide: Slide = {
   notes: (
     <div className="space-y-3">
       <p>
-        Section 1 is taxonomic context. Section 2 drops down to the concrete
-        anatomy of LLM systems so the security discussion has something to
-        attach to. Section 3 uses that anatomy to walk the attack surface.
-        Section 4 is where students get hands-on with agentic attack and
-        defense.
+        Sections 01&ndash;03 are foundations: what AI is, what its concrete parts are, and how
+        those parts get attacked and defended. Sections 04&ndash;05 are the applied flip: using
+        AI offensively and defensively in security work. The last two sections are where the
+        commercial market is moving fastest.
       </p>
     </div>
   ),
-}
+};

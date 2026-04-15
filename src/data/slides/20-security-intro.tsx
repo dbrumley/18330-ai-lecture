@@ -3,7 +3,7 @@ import type { Slide } from "@/types/slides";
 
 export const slide: Slide = {
   id: 20,
-  title: "AI for Security",
+  title: "Securing AI",
   content: (
     <div className="flex h-full flex-col justify-center gap-10">
       <div className="flex items-center gap-6">
@@ -12,9 +12,9 @@ export const slide: Slide = {
       </div>
 
       <div className="space-y-4">
-        <h2 className="text-7xl font-bold tracking-tight">AI for Security</h2>
+        <h2 className="text-7xl font-bold tracking-tight">Securing AI</h2>
         <p className="text-2xl text-muted-foreground">
-          The attack surface of AI-powered systems
+          The attack surface of AI-powered systems, and how to defend it
         </p>
       </div>
 

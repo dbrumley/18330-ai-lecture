@@ -1,15 +1,16 @@
-import { Layers, Network, Shield, Crosshair } from "lucide-react";
+import { Crosshair, Layers, Network, Shield, ShieldCheck } from "lucide-react";
 import type { Slide } from "@/types/slides";
 
 const sections = [
   { icon: Layers, color: "text-accent-blue", label: "Landscape" },
   { icon: Network, color: "text-accent-teal", label: "Anatomy" },
-  { icon: Shield, color: "text-accent-red", label: "AI Security" },
-  { icon: Crosshair, color: "text-accent-yellow", label: "Offense Using AI" },
+  { icon: Shield, color: "text-accent-red", label: "Securing AI" },
+  { icon: Crosshair, color: "text-accent-yellow", label: "Offense" },
+  { icon: ShieldCheck, color: "text-accent-green", label: "Defense" },
 ];
 
 export const slide: Slide = {
-  id: 39,
+  id: 46,
   title: "Thank You",
   content: (
     <div className="flex h-full flex-col justify-center items-center text-center gap-12">
@@ -19,13 +20,13 @@ export const slide: Slide = {
       </div>
 
       {/* Section recap — full-color icon row that mirrors the agenda card */}
-      <div className="grid grid-cols-4 gap-6">
+      <div className="grid grid-cols-5 gap-4">
         {sections.map((s) => {
           const Icon = s.icon;
           return (
             <div
               key={s.label}
-              className="flex flex-col items-center gap-2 rounded-md border border-border bg-card px-4 py-3 min-w-[9rem]"
+              className="flex flex-col items-center gap-2 rounded-md border border-border bg-card px-4 py-3 min-w-[8rem]"
             >
               <Icon className={`h-8 w-8 ${s.color}`} />
               <div className="text-sm text-muted-foreground">{s.label}</div>
