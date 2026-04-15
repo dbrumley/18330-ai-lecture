@@ -30,6 +30,27 @@
     page-break-after: auto;
   }
 
+  /* Print fixes:
+     1. `overflow: hidden` can drop content in print output. Let it flow.
+     2. `flex: 1 1 0%` (Tailwind's `flex-1`) needs a definite flex-container
+        height to expand into. In print with page-based sizing that's not
+        reliable — content can collapse to zero. Force flex-basis to auto so
+        children size to their content. */
+  .print-slide [class*="overflow-hidden"] {
+    overflow: visible !important;
+  }
+  .print-slide .flex-1 {
+    flex: 0 0 auto !important;
+  }
+  .print-slide [class*="h-full"] {
+    height: auto !important;
+  }
+  /* Reveals: in print, always show */
+  .print-slide [aria-hidden="true"].opacity-0,
+  .print-slide .opacity-0 {
+    opacity: 1 !important;
+  }
+
   /* Ensure proper sizing for print */
   @page {
     size: letter landscape;
