@@ -1,9 +1,11 @@
 import { SearchIcon } from "@/components/mechanism-icons";
+import { Reveal } from "@/components/reveal";
 import type { Slide } from "@/types/slides";
 
 export const slide: Slide = {
   id: 8,
   title: "Search & Planning",
+  reveals: 3,
   content: (
     <div className="flex h-full flex-col gap-5">
       <div className="flex items-center gap-4">
@@ -19,7 +21,10 @@ export const slide: Slide = {
       </div>
 
       <div className="grid grid-cols-2 gap-4">
-        <div className="rounded-md border border-border bg-card p-5 space-y-3">
+        <Reveal
+          step={1}
+          className="rounded-md border border-border bg-card p-5 space-y-3"
+        >
           <h3 className="text-lg font-semibold">
             Algorithms <span className="text-sm font-normal text-muted-foreground">&mdash; how the space is explored</span>
           </h3>
@@ -28,9 +33,12 @@ export const slide: Slide = {
             <li><strong>Informed / heuristic</strong> &mdash; A*, greedy best-first</li>
             <li><strong>Adversarial</strong> &mdash; minimax, alpha&ndash;beta, MCTS</li>
           </ul>
-        </div>
+        </Reveal>
 
-        <div className="rounded-md border border-border bg-card p-5 space-y-3">
+        <Reveal
+          step={2}
+          className="rounded-md border border-border bg-card p-5 space-y-3"
+        >
           <h3 className="text-lg font-semibold">
             Problem classes <span className="text-sm font-normal text-muted-foreground">&mdash; what we&rsquo;re searching over</span>
           </h3>
@@ -39,10 +47,10 @@ export const slide: Slide = {
             <li><strong>Adversarial games</strong> &mdash; chess, Go pre&ndash;deep learning</li>
             <li><strong>Task planning</strong> &mdash; STRIPS, PDDL</li>
           </ul>
-        </div>
+        </Reveal>
       </div>
 
-      <div className="grid grid-cols-2 gap-4 mt-auto">
+      <Reveal step={3} className="grid grid-cols-2 gap-4 mt-auto">
         <div className="rounded-md border-l-4 border-accent-teal bg-card p-4">
           <div className="text-sm font-bold uppercase tracking-wide text-accent-teal mb-1">Strength</div>
           <p className="text-base">Optimal or near-optimal decisions</p>
@@ -51,7 +59,7 @@ export const slide: Slide = {
           <div className="text-sm font-bold uppercase tracking-wide text-accent-red mb-1">Weakness</div>
           <p className="text-base">Explodes combinatorially without heuristics</p>
         </div>
-      </div>
+      </Reveal>
     </div>
   ),
   notes: (

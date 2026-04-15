@@ -38,8 +38,6 @@ export const slide: Slide = {
         <span>18-330</span>
         <span className="text-border">&middot;</span>
         <span>AI in Security</span>
-        <span className="text-border">&middot;</span>
-        <span>David Brumley</span>
       </div>
     </div>
   ),

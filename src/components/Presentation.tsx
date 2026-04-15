@@ -2,6 +2,7 @@ import { useState, useEffect, useCallback } from "react";
 import { Button } from "@/components/ui/button";
 import { ChevronLeft, ChevronRight, Printer, StickyNote } from "lucide-react";
 import type { Slide } from "@/types/slides";
+import { RevealContext } from "@/components/reveal";
 
 type PresentationProps = {
   slides: Slide[];
@@ -20,32 +21,56 @@ export function Presentation({ slides }: PresentationProps) {
   const [currentSlide, setCurrentSlide] = useState(() =>
     getSlideFromHash(slides.length),
   );
+  const [revealIndex, setRevealIndex] = useState(0);
   const [showNotes, setShowNotes] = useState(false);
 
+  const maxReveals = slides[currentSlide]?.reveals ?? 0;
+
+  // Jump to a slide. `fullyRevealed` determines whether we land with reveals
+  // already shown (user jumped via hash / back-arrow) or fresh (user is
+  // advancing forward through the deck).
   const goTo = useCallback(
-    (index: number) => {
+    (index: number, fullyRevealed = true) => {
       const clamped = Math.max(0, Math.min(index, slides.length - 1));
+      const targetMax = slides[clamped]?.reveals ?? 0;
       setCurrentSlide(clamped);
+      setRevealIndex(fullyRevealed ? targetMax : 0);
       window.history.replaceState(null, "", `#${clamped + 1}`);
     },
-    [slides.length],
+    [slides],
   );
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "ArrowRight" || e.key === " ") {
         e.preventDefault();
-        setCurrentSlide((prev) => {
-          const next = Math.min(prev + 1, slides.length - 1);
-          window.history.replaceState(null, "", `#${next + 1}`);
-          return next;
+        setRevealIndex((prevReveal) => {
+          if (prevReveal < maxReveals) {
+            return prevReveal + 1;
+          }
+          // No more reveals — advance slide fresh
+          setCurrentSlide((prev) => {
+            const next = Math.min(prev + 1, slides.length - 1);
+            window.history.replaceState(null, "", `#${next + 1}`);
+            return next;
+          });
+          return 0;
         });
       } else if (e.key === "ArrowLeft") {
         e.preventDefault();
-        setCurrentSlide((prev) => {
-          const next = Math.max(prev - 1, 0);
-          window.history.replaceState(null, "", `#${next + 1}`);
-          return next;
+        setRevealIndex((prevReveal) => {
+          if (prevReveal > 0) {
+            return prevReveal - 1;
+          }
+          // Step back to previous slide, already revealed
+          let nextMax = 0;
+          setCurrentSlide((prev) => {
+            const next = Math.max(prev - 1, 0);
+            nextMax = slides[next]?.reveals ?? 0;
+            window.history.replaceState(null, "", `#${next + 1}`);
+            return next;
+          });
+          return nextMax;
         });
       } else if (e.key === "Home") {
         e.preventDefault();
@@ -59,7 +84,8 @@ export function Presentation({ slides }: PresentationProps) {
     };
 
     const handleHashChange = () => {
-      setCurrentSlide(getSlideFromHash(slides.length));
+      const idx = getSlideFromHash(slides.length);
+      goTo(idx);
     };
 
     window.addEventListener("keydown", handleKeyDown);
@@ -68,7 +94,7 @@ export function Presentation({ slides }: PresentationProps) {
       window.removeEventListener("keydown", handleKeyDown);
       window.removeEventListener("hashchange", handleHashChange);
     };
-  }, [slides.length, goTo]);
+  }, [slides, goTo, maxReveals]);
 
   // Set initial hash if none present
   useEffect(() => {
@@ -92,7 +118,11 @@ export function Presentation({ slides }: PresentationProps) {
         <div className="flex-1 flex items-center justify-center px-12 py-10">
           <div className="w-full max-w-5xl">
             <div className="slide-content min-h-[600px] flex flex-col">
-              {slide?.content}
+              <RevealContext.Provider
+                value={{ current: revealIndex, max: maxReveals }}
+              >
+                {slide?.content}
+              </RevealContext.Provider>
             </div>
           </div>
         </div>
@@ -140,6 +170,11 @@ export function Presentation({ slides }: PresentationProps) {
             </Button>
             <span className="text-muted-foreground tabular-nums">
               {currentSlide + 1} / {slides.length}
+              {maxReveals > 0 && (
+                <span className="ml-2 text-xs text-accent-blue">
+                  · step {revealIndex}/{maxReveals}
+                </span>
+              )}
             </span>
             <Button
               variant="ghost"
@@ -179,11 +214,15 @@ export function Presentation({ slides }: PresentationProps) {
         </div>
       </div>
 
-      {/* Print View */}
+      {/* Print View — render all slides fully revealed */}
       <div className="print-only">
         {slides.map((s) => (
           <div key={s.id} className="print-slide">
-            {s.content}
+            <RevealContext.Provider
+              value={{ current: s.reveals ?? 0, max: s.reveals ?? 0 }}
+            >
+              {s.content}
+            </RevealContext.Provider>
           </div>
         ))}
       </div>

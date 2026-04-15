@@ -1,5 +1,6 @@
 import { Play } from "lucide-react";
 import { LearningIcon } from "@/components/mechanism-icons";
+import { Reveal } from "@/components/reveal";
 import type { Slide } from "@/types/slides";
 
 const VIDEO_ID = "aircAruvnKk";
@@ -9,6 +10,7 @@ const THUMB_URL = `https://img.youtube.com/vi/${VIDEO_ID}/maxresdefault.jpg`;
 export const slide: Slide = {
   id: 6,
   title: "Machine Learning",
+  reveals: 3,
   content: (
     <div className="flex h-full flex-col gap-5">
       <div className="flex items-center gap-4">
@@ -56,7 +58,10 @@ export const slide: Slide = {
       </div>
 
       <div className="grid grid-cols-2 gap-4">
-        <div className="rounded-md border border-border bg-card p-5 space-y-3">
+        <Reveal
+          step={1}
+          className="rounded-md border border-border bg-card p-5 space-y-3"
+        >
           <h3 className="text-lg font-semibold">
             Paradigms <span className="text-sm font-normal text-muted-foreground">&mdash; how the learning signal is structured</span>
           </h3>
@@ -66,9 +71,12 @@ export const slide: Slide = {
             <li><strong>Reinforcement</strong> &mdash; reward signal, e.g. policies</li>
             <li><strong>Self-supervised</strong> &mdash; labels from structure, e.g. foundation models</li>
           </ul>
-        </div>
+        </Reveal>
 
-        <div className="rounded-md border border-border bg-card p-5 space-y-3">
+        <Reveal
+          step={2}
+          className="rounded-md border border-border bg-card p-5 space-y-3"
+        >
           <h3 className="text-lg font-semibold">
             Methods <span className="text-sm font-normal text-muted-foreground">&mdash; model families</span>
           </h3>
@@ -76,10 +84,10 @@ export const slide: Slide = {
             <li><strong>Classical ML</strong> &mdash; linear models, trees, SVMs</li>
             <li><strong>Deep learning</strong> &mdash; neural nets: LLMs, vision, speech</li>
           </ul>
-        </div>
+        </Reveal>
       </div>
 
-      <div className="grid grid-cols-2 gap-4 mt-auto">
+      <Reveal step={3} className="grid grid-cols-2 gap-4 mt-auto">
         <div className="rounded-md border-l-4 border-accent-teal bg-card p-4">
           <div className="text-sm font-bold uppercase tracking-wide text-accent-teal mb-1">Strength</div>
           <p className="text-base">Pattern recognition at scale</p>
@@ -88,7 +96,7 @@ export const slide: Slide = {
           <div className="text-sm font-bold uppercase tracking-wide text-accent-red mb-1">Weakness</div>
           <p className="text-base">Brittle reasoning, hallucinations, lack of guarantees</p>
         </div>
-      </div>
+      </Reveal>
     </div>
   ),
   notes: (

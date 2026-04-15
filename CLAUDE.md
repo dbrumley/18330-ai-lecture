@@ -63,6 +63,8 @@ When in doubt, write one short paragraph that a busy teacher would actually use 
 
 **Card container:** `rounded-md border border-border bg-card p-*`
 
+**Click-to-reveal (`reveals` + `<Reveal>`):** Slides can set `reveals: N` and wrap content in `<Reveal step={i}>` from `@/components/reveal`. The presenter advances reveals with arrow/space before advancing to the next slide. **Rule:** when a slide uses reveals, animate **top-down** — any element below a revealable element must itself be gated behind at least as high a step, so the bottom never shows before the top has finished. A clean slide 14: stages 1–4 reveal at steps 1–4, then the glossary and Strength/Weakness row reveal together at step 5.
+
 ## Dev
 
 - Tech: React 19 + TypeScript + Vite + Tailwind 4 + shadcn/ui
