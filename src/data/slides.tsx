@@ -10,34 +10,35 @@ import { slide as slide07 } from "./slides/07-landscape-symbolic-reasoning";
 import { slide as slide08 } from "./slides/08-landscape-search-planning";
 import { slide as slide09 } from "./slides/09-landscape-probabilistic";
 import { slide as slide10 } from "./slides/10-landscape-optimization";
-import { slide as slide11 } from "./slides/11-landscape-hybrid";
-import { slide as slide12 } from "./slides/12-history";
-import { slide as slide13 } from "./slides/13-anatomy-intro";
-import { slide as slide14 } from "./slides/14-anatomy-training";
-import { slide as slide15 } from "./slides/15-anatomy-context-example";
-import { slide as slide16 } from "./slides/16-anatomy-context";
-import { slide as slide17 } from "./slides/17-anatomy-tools";
-import { slide as slide18 } from "./slides/18-anatomy-agents";
-import { slide as slide19 } from "./slides/19-security-intro";
-import { slide as slide20 } from "./slides/20-security-threat-model";
-import { slide as slide21 } from "./slides/21-security-classical-taxonomy";
-import { slide as slide22 } from "./slides/22-security-adversarial-examples";
-import { slide as slide23 } from "./slides/23-security-eyeglasses";
-import { slide as slide24 } from "./slides/24-security-binary-diversification";
-import { slide as slide25 } from "./slides/25-security-llm-shift";
-import { slide as slide26 } from "./slides/26-security-prompt-injection";
-import { slide as slide27 } from "./slides/27-security-prompt-injection-varieties";
-import { slide as slide28 } from "./slides/28-security-prompt-injection-wild";
-import { slide as slide29 } from "./slides/29-security-tool-abuse";
-import { slide as slide30 } from "./slides/30-security-agentic-attacks";
-import { slide as slide31 } from "./slides/31-security-training-stack-attacks";
-import { slide as slide32 } from "./slides/32-security-defenses";
-import { slide as slide33 } from "./slides/33-offense-intro";
-import { slide as slide34 } from "./slides/34-offense-cgc";
-import { slide as slide35 } from "./slides/35-offense-aixcc";
-import { slide as slide36 } from "./slides/36-offense-new-market";
-import { slide as slide37 } from "./slides/37-tldr";
-import { slide as slide38 } from "./slides/38-closing";
+import { slide as slide11 } from "./slides/11-landscape-physical-ai";
+import { slide as slide12 } from "./slides/12-landscape-hybrid";
+import { slide as slide13 } from "./slides/13-history";
+import { slide as slide14 } from "./slides/14-anatomy-intro";
+import { slide as slide15 } from "./slides/15-anatomy-training";
+import { slide as slide16 } from "./slides/16-anatomy-context-example";
+import { slide as slide17 } from "./slides/17-anatomy-context";
+import { slide as slide18 } from "./slides/18-anatomy-tools";
+import { slide as slide19 } from "./slides/19-anatomy-agents";
+import { slide as slide20 } from "./slides/20-security-intro";
+import { slide as slide21 } from "./slides/21-security-threat-model";
+import { slide as slide22 } from "./slides/22-security-classical-taxonomy";
+import { slide as slide23 } from "./slides/23-security-adversarial-examples";
+import { slide as slide24 } from "./slides/24-security-eyeglasses";
+import { slide as slide25 } from "./slides/25-security-binary-diversification";
+import { slide as slide26 } from "./slides/26-security-llm-shift";
+import { slide as slide27 } from "./slides/27-security-prompt-injection";
+import { slide as slide28 } from "./slides/28-security-prompt-injection-varieties";
+import { slide as slide29 } from "./slides/29-security-prompt-injection-wild";
+import { slide as slide30 } from "./slides/30-security-tool-abuse";
+import { slide as slide31 } from "./slides/31-security-agentic-attacks";
+import { slide as slide32 } from "./slides/32-security-training-stack-attacks";
+import { slide as slide33 } from "./slides/33-security-defenses";
+import { slide as slide34 } from "./slides/34-offense-intro";
+import { slide as slide35 } from "./slides/35-offense-cgc";
+import { slide as slide36 } from "./slides/36-offense-aixcc";
+import { slide as slide37 } from "./slides/37-offense-new-market";
+import { slide as slide38 } from "./slides/38-tldr";
+import { slide as slide39 } from "./slides/39-closing";
 
 export const slides: Slide[] = [
   slide01,
@@ -78,4 +79,5 @@ export const slides: Slide[] = [
   slide36,
   slide37,
   slide38,
+  slide39,
 ];

@@ -33,7 +33,7 @@ const teams: TeamRow[] = [
 ];
 
 export const slide: Slide = {
-  id: 35,
+  id: 36,
   title: "AI Cyber Challenge (AIxCC)",
   content: (
     <div className="flex h-full flex-col gap-4">

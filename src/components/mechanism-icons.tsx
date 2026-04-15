@@ -89,6 +89,31 @@ export function OptimizationIcon(props: IconProps) {
   );
 }
 
+export function PhysicalIcon(props: IconProps) {
+  // Two-link manipulator arm with a circular "end effector" — abstract
+  // enough to read next to the other mathematical glyphs but unmistakably
+  // embodied/robotic.
+  return (
+    <svg viewBox="0 0 100 80" fill="none" stroke="currentColor" strokeWidth={2} {...props}>
+      {/* base */}
+      <rect x={20} y={62} width={24} height={8} fill="currentColor" stroke="none" />
+      <line x1={20} y1={70} x2={44} y2={70} strokeWidth={1} />
+      {/* shoulder joint */}
+      <circle cx={32} cy={62} r={3} fill="currentColor" />
+      {/* upper link */}
+      <line x1={32} y1={62} x2={60} y2={32} />
+      {/* elbow joint */}
+      <circle cx={60} cy={32} r={3} fill="currentColor" />
+      {/* forearm */}
+      <line x1={60} y1={32} x2={84} y2={18} />
+      {/* end effector / gripper */}
+      <circle cx={84} cy={18} r={6} fill="none" />
+      <line x1={80} y1={13} x2={80} y2={23} strokeWidth={1.5} />
+      <line x1={88} y1={13} x2={88} y2={23} strokeWidth={1.5} />
+    </svg>
+  );
+}
+
 export function HybridIcon(props: IconProps) {
   return (
     <svg viewBox="0 0 100 80" fill="none" stroke="currentColor" strokeWidth={2} {...props}>

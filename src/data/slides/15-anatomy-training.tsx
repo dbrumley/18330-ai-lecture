@@ -44,7 +44,7 @@ const stages: Stage[] = [
 ];
 
 export const slide: Slide = {
-  id: 14,
+  id: 15,
   title: "Training Stack",
   reveals: 5,
   content: (

@@ -3,6 +3,28 @@ import { Button } from "@/components/ui/button";
 import { ChevronLeft, ChevronRight, Printer, StickyNote } from "lucide-react";
 import type { Slide } from "@/types/slides";
 import { RevealContext } from "@/components/reveal";
+import {
+  SECTIONS,
+  isSectionDivider,
+  sectionForSlide,
+} from "@/lib/sections";
+
+function SectionChip({ slideId }: { slideId: number }) {
+  const key = sectionForSlide(slideId);
+  if (!key) return null;
+  if (isSectionDivider(slideId)) return null;
+  const meta = SECTIONS[key];
+  return (
+    <div
+      className={`pointer-events-none absolute top-0 right-0 flex items-center gap-2 rounded-bl-md border-b border-l bg-card/80 px-3 py-1.5 text-xs font-mono tracking-wide backdrop-blur-sm ${meta.borderClass}`}
+      aria-hidden="true"
+    >
+      <span className={`font-bold ${meta.colorClass}`}>{meta.number}</span>
+      <span className="text-muted-foreground">·</span>
+      <span className={`uppercase ${meta.colorClass}`}>{meta.label}</span>
+    </div>
+  );
+}
 
 type PresentationProps = {
   slides: Slide[];
@@ -44,34 +66,25 @@ export function Presentation({ slides }: PresentationProps) {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "ArrowRight" || e.key === " ") {
         e.preventDefault();
-        setRevealIndex((prevReveal) => {
-          if (prevReveal < maxReveals) {
-            return prevReveal + 1;
-          }
-          // No more reveals — advance slide fresh
-          setCurrentSlide((prev) => {
-            const next = Math.min(prev + 1, slides.length - 1);
-            window.history.replaceState(null, "", `#${next + 1}`);
-            return next;
-          });
-          return 0;
-        });
+        if (revealIndex < maxReveals) {
+          setRevealIndex(revealIndex + 1);
+        } else if (currentSlide < slides.length - 1) {
+          const nextIdx = currentSlide + 1;
+          setCurrentSlide(nextIdx);
+          setRevealIndex(0);
+          window.history.replaceState(null, "", `#${nextIdx + 1}`);
+        }
       } else if (e.key === "ArrowLeft") {
         e.preventDefault();
-        setRevealIndex((prevReveal) => {
-          if (prevReveal > 0) {
-            return prevReveal - 1;
-          }
-          // Step back to previous slide, already revealed
-          let nextMax = 0;
-          setCurrentSlide((prev) => {
-            const next = Math.max(prev - 1, 0);
-            nextMax = slides[next]?.reveals ?? 0;
-            window.history.replaceState(null, "", `#${next + 1}`);
-            return next;
-          });
-          return nextMax;
-        });
+        if (revealIndex > 0) {
+          setRevealIndex(revealIndex - 1);
+        } else if (currentSlide > 0) {
+          const prevIdx = currentSlide - 1;
+          const prevMax = slides[prevIdx]?.reveals ?? 0;
+          setCurrentSlide(prevIdx);
+          setRevealIndex(prevMax);
+          window.history.replaceState(null, "", `#${prevIdx + 1}`);
+        }
       } else if (e.key === "Home") {
         e.preventDefault();
         goTo(0);
@@ -94,7 +107,7 @@ export function Presentation({ slides }: PresentationProps) {
       window.removeEventListener("keydown", handleKeyDown);
       window.removeEventListener("hashchange", handleHashChange);
     };
-  }, [slides, goTo, maxReveals]);
+  }, [slides, goTo, maxReveals, currentSlide, revealIndex]);
 
   // Set initial hash if none present
   useEffect(() => {
@@ -117,7 +130,8 @@ export function Presentation({ slides }: PresentationProps) {
         {/* Slide content area */}
         <div className="flex-1 flex items-center justify-center px-12 py-10">
           <div className="w-full max-w-5xl">
-            <div className="slide-content min-h-[600px] flex flex-col">
+            <div className="slide-content relative min-h-[600px] flex flex-col">
+              {slide && <SectionChip slideId={slide.id} />}
               <RevealContext.Provider
                 value={{ current: revealIndex, max: maxReveals }}
               >
@@ -217,7 +231,8 @@ export function Presentation({ slides }: PresentationProps) {
       {/* Print View — render all slides fully revealed */}
       <div className="print-only">
         {slides.map((s) => (
-          <div key={s.id} className="print-slide">
+          <div key={s.id} className="print-slide relative">
+            <SectionChip slideId={s.id} />
             <RevealContext.Provider
               value={{ current: s.reveals ?? 0, max: s.reveals ?? 0 }}
             >

@@ -2,7 +2,7 @@ import { HybridIcon } from "@/components/mechanism-icons";
 import type { Slide } from "@/types/slides";
 
 export const slide: Slide = {
-  id: 11,
+  id: 12,
   title: "Hybrid Approaches",
   content: (
     <div className="flex h-full flex-col gap-6">

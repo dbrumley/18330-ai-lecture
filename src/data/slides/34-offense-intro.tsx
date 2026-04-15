@@ -2,7 +2,7 @@ import { Crosshair } from "lucide-react";
 import type { Slide } from "@/types/slides";
 
 export const slide: Slide = {
-  id: 33,
+  id: 34,
   title: "Offense Using AI",
   content: (
     <div className="flex h-full flex-col justify-center gap-10">

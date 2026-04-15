@@ -19,7 +19,7 @@ function RoleLine({
 }
 
 export const slide: Slide = {
-  id: 15,
+  id: 16,
   title: "Context Window: What the Model Actually Sees",
   content: (
     <div className="flex h-full flex-col gap-5">

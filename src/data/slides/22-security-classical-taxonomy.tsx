@@ -35,7 +35,7 @@ const kinds: AttackKind[] = [
 ];
 
 export const slide: Slide = {
-  id: 21,
+  id: 22,
   title: "Classical ML Attack Taxonomy",
   content: (
     <div className="flex h-full flex-col gap-6">

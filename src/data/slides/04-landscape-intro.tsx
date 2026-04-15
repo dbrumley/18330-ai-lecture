@@ -19,10 +19,9 @@ export const slide: Slide = {
       </div>
 
       <ul className="text-xl space-y-2 list-disc list-outside pl-7 marker:text-accent-blue text-muted-foreground max-w-3xl">
-        <li>Classic ML &amp; deep learning</li>
-        <li>Generative AI &amp; LLMs</li>
-        <li>Agents &amp; tool use</li>
-        <li>Full systems &amp; pipelines</li>
+        <li>What AI actually is &mdash; and how it&rsquo;s built</li>
+        <li>Seven mechanisms: ML, symbolic, search, probabilistic, optimization, physical, hybrid</li>
+        <li>A brief history of the field</li>
       </ul>
     </div>
   ),

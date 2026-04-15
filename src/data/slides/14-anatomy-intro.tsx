@@ -6,7 +6,7 @@ const VIDEO_URL = `https://www.youtube.com/watch?v=${VIDEO_ID}`;
 const THUMB_URL = `https://img.youtube.com/vi/${VIDEO_ID}/maxresdefault.jpg`;
 
 export const slide: Slide = {
-  id: 13,
+  id: 14,
   title: "Anatomy of a Modern AI System",
   content: (
     <div className="grid h-full grid-cols-[3fr_2fr] items-center gap-12">
