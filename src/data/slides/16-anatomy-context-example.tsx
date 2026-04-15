@@ -6,7 +6,7 @@ export const slide: Slide = {
   title: "Context Window: What the Model Actually Sees",
   content: (
     <div className="flex h-full flex-col gap-5">
-      <h2 className="text-5xl font-bold tracking-tight">
+      <h2 className="pr-40 text-5xl font-bold tracking-tight">
         Context Window: What the Model <em>Actually</em> Sees
       </h2>
 
@@ -39,6 +39,17 @@ export const slide: Slide = {
         <RoleLine role="assistant" colorClass="text-accent-purple">
           It&rsquo;s 62&deg;F and rainy in Pittsburgh today.
         </RoleLine>
+      </div>
+
+      {/* Define "turn" here so later slides can use it without re-explaining. */}
+      <div className="text-xs text-muted-foreground text-center leading-relaxed px-2">
+        <span className="font-semibold text-accent-blue">Turn</span> &mdash; one round of{" "}
+        <code className="font-mono">user</code> &rarr;{" "}
+        <span className="italic">(optional</span>{" "}
+        <code className="font-mono">tool_call</code> &rarr;{" "}
+        <code className="font-mono">tool_result</code>
+        <span className="italic">)</span> &rarr;{" "}
+        <code className="font-mono">assistant</code>. The example above is a single turn.
       </div>
 
       <div className="rounded-md border-l-4 border-accent-red bg-card p-4 mt-auto">

@@ -93,8 +93,9 @@ export const slide: Slide = {
         })}
       </div>
 
-      {/* Glossary and callouts wait for the pipeline to finish revealing */}
-      <Reveal step={5} className="text-xs text-muted-foreground text-center leading-relaxed px-2">
+      {/* Glossary appears with the first pipeline card so readers can
+          reference each acronym the moment it's introduced. */}
+      <Reveal step={1} className="text-xs text-muted-foreground text-center leading-relaxed px-2">
         <span className="font-semibold text-accent-blue">SFT</span> Supervised Fine-Tuning
         <span className="mx-2 text-border">·</span>
         <span className="font-semibold text-accent-blue">RLHF</span> Reinforcement Learning from Human Feedback
