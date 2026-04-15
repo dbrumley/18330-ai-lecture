@@ -1,3 +1,4 @@
+import { KeyInsight } from "@/components/key-insight";
 import type { Slide } from "@/types/slides";
 
 export const slide: Slide = {
@@ -61,19 +62,18 @@ export const slide: Slide = {
             </div>
           </div>
         </div>
-        <p className="text-sm text-muted-foreground italic text-center pt-1 border-t border-border">
-          No L-norm budget. The attacker just writes English.
-        </p>
       </div>
 
-      <div className="rounded-md border-l-4 border-accent-blue bg-card p-4 mt-auto">
-        <p className="text-base leading-snug">
-          The taxonomy still holds: <strong>evasion</strong> becomes prompt injection and jailbreaks;
-          <strong> poisoning</strong> becomes sleeper agents and corpus attacks;{" "}
-          <strong>model theft</strong> becomes training-data extraction. But the attack primitives
-          are now <em>prompts</em>, <em>tool calls</em>, <em>memory</em>, and <em>plans</em>.
-        </p>
-      </div>
+      <KeyInsight className="mt-auto">
+        No L-norm budget. The attacker just writes English.{" "}
+        <span className="text-muted-foreground">
+          The taxonomy still holds &mdash; <strong>evasion</strong> becomes
+          prompt injection, <strong>poisoning</strong> becomes sleeper agents,{" "}
+          <strong>model theft</strong> becomes training-data extraction &mdash;
+          but the attack primitives are now <em>prompts</em>, <em>tool calls</em>,{" "}
+          <em>memory</em>, and <em>plans</em>.
+        </span>
+      </KeyInsight>
     </div>
   ),
   notes: (

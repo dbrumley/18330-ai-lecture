@@ -1,10 +1,11 @@
+import { KeyInsight } from "@/components/key-insight";
 import { Reveal } from "@/components/reveal";
 import type { Slide } from "@/types/slides";
 
 export const slide: Slide = {
   id: 43,
   title: "AI Slop in Bug Bounty",
-  reveals: 3,
+  reveals: 4,
   content: (
     <div className="flex h-full flex-col gap-4">
       <h2 className="text-5xl font-bold tracking-tight">
@@ -97,6 +98,16 @@ export const slide: Slide = {
             ID verification, anti-&ldquo;squatting&rdquo; rules.
           </p>
         </a>
+      </Reveal>
+
+      <Reveal step={4}>
+        <KeyInsight>
+          Disclosure was designed around scarcity &mdash; writing a convincing
+          vuln report was hard, so most reports were worth reading. LLMs
+          collapsed that cost asymmetry. The ecosystem is learning to price
+          scarcity back in: identity, reputation, rate limits, and pre-submission
+          validation.
+        </KeyInsight>
       </Reveal>
     </div>
   ),

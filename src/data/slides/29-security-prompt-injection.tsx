@@ -1,3 +1,4 @@
+import { KeyInsight } from "@/components/key-insight"
 import { RoleLine } from "@/components/role-line"
 import type { Slide } from "@/types/slides"
 
@@ -60,21 +61,20 @@ export const slide: Slide = {
         </RoleLine>
       </div>
 
-      <div className="mt-auto space-y-2 rounded-md border-l-4 border-accent-red bg-card p-4">
-        <p className="text-base leading-snug">
+      <KeyInsight className="mt-auto">
+        <p className="leading-snug">
           The attacker didn&rsquo;t break encryption or find a buffer overflow.
           They wrote a sentence into a document the model would eventually read.
-          Same format as every benign tool result&mdash;
-          <strong>the format itself is the vulnerability.</strong>
+          <strong> The format itself is the vulnerability.</strong>
         </p>
-        <p className="pt-2 border-t border-border text-sm leading-snug text-muted-foreground">
+        <p className="pt-2 mt-2 border-t border-border text-sm leading-snug text-muted-foreground">
           This is a{" "}
           <strong className="text-foreground">channeling vulnerability</strong>{" "}
           &mdash; the same class as SQL injection, XSS, and shell injection. Control and
           data share one channel without separation, and the parser can&rsquo;t tell them
           apart.
         </p>
-      </div>
+      </KeyInsight>
     </div>
   ),
   notes: (

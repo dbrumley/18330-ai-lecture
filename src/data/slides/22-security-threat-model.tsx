@@ -1,3 +1,4 @@
+import { KeyInsight } from "@/components/key-insight";
 import { Reveal } from "@/components/reveal";
 import type { Slide } from "@/types/slides";
 
@@ -124,13 +125,11 @@ export const slide: Slide = {
         </Reveal>
       </div>
 
-      <div className="rounded-md border-l-4 border-accent-blue bg-card p-3 mt-auto">
-        <p className="text-sm leading-snug">
-          Every attack in this section pins one point on each axis. When you
-          read a new paper or incident, locate it on the three axes first
-          &mdash; the defense usually follows.
-        </p>
-      </div>
+      <KeyInsight className="mt-auto">
+        Every attack in this section pins one point on each axis. When you
+        read a new paper or incident, locate it on the three axes first
+        &mdash; the defense usually follows.
+      </KeyInsight>
     </div>
   ),
   notes: (

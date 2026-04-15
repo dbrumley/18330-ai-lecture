@@ -1,6 +1,7 @@
 import { Fragment } from "react";
 import { Database, BookOpen, Scale, Puzzle, ArrowRight } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
+import { KeyInsight } from "@/components/key-insight";
 import type { Slide } from "@/types/slides";
 
 type StageAttack = {
@@ -48,9 +49,13 @@ export const slide: Slide = {
         <p className="text-xl leading-snug">
           <span className="font-semibold text-accent-blue">Core idea:</span>{" "}
           every stage that produces an artifact is a stage an attacker can poison or backdoor.
-          Alignment training itself is a poisoning vector.
         </p>
       </div>
+
+      <KeyInsight>
+        Alignment training itself is a poisoning vector. The pipeline meant to
+        make the model safer is also the one that can teach it a backdoor.
+      </KeyInsight>
 
       {/* Pipeline with attacks annotated */}
       <div className="flex items-stretch gap-0">

@@ -1,3 +1,4 @@
+import { KeyInsight } from "@/components/key-insight";
 import type { Slide } from "@/types/slides";
 
 export const slide: Slide = {
@@ -71,9 +72,6 @@ export const slide: Slide = {
               whose query string is the user&rsquo;s messages. The markdown renderer fetches the
               URL; the attacker&rsquo;s server logs the message.
             </p>
-            <p className="text-accent-red font-semibold">
-              One drive-by, permanent exfiltration across all sessions.
-            </p>
           </div>
 
           <pre className="rounded-sm bg-background/60 border border-border p-3 text-xs font-mono leading-snug overflow-hidden">
@@ -106,6 +104,12 @@ export const slide: Slide = {
           </pre>
         </div>
       </div>
+
+      <KeyInsight className="mt-auto">
+        One drive-by, permanent exfiltration across all sessions. The vulnerability
+        isn&rsquo;t a zero-day &mdash; it&rsquo;s the trust placed in tool outputs
+        combined with a persistence mechanism.
+      </KeyInsight>
     </div>
   ),
   notes: (

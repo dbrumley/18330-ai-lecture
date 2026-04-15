@@ -1,3 +1,4 @@
+import { KeyInsight } from "@/components/key-insight";
 import { Reveal } from "@/components/reveal";
 import type { Slide } from "@/types/slides";
 
@@ -97,21 +98,16 @@ export const slide: Slide = {
       </div>
 
       {/* Anthropic's own risk report as corroboration */}
-      <Reveal
-        step={3}
-        className="rounded-md border-l-4 border-accent-red bg-card p-4 mt-auto"
-      >
-        <div className="text-xs font-bold uppercase tracking-wide text-accent-red mb-1">
-          From Anthropic&rsquo;s own risk report
-        </div>
-        <p className="text-sm leading-snug">
-          METR red-teamed Mythos Preview against Anthropic&rsquo;s internal monitoring
-          pipeline and <strong>discovered several specific novel vulnerabilities</strong>,
-          some since patched. Anthropic lists{" "}
-          <strong>autonomous exploitation of cybersecurity vulnerabilities</strong> as a
-          concrete risk pathway, and flags Mythos as{" "}
-          <em>&ldquo;very capable at software engineering and cybersecurity tasks.&rdquo;</em>
-        </p>
+      <Reveal step={3} className="mt-auto">
+        <KeyInsight>
+          <p className="text-sm leading-snug">
+            Expert-weeks compressed into hours, and Anthropic&rsquo;s own red team
+            confirms real novel vulns in real code. The capability-transfer from
+            <em> fixing</em> to <em>finding</em> is direct &mdash; and Anthropic
+            already classifies autonomous exploitation of cybersecurity
+            vulnerabilities as a concrete risk pathway.
+          </p>
+        </KeyInsight>
       </Reveal>
     </div>
   ),

@@ -1,3 +1,4 @@
+import { KeyInsight } from "@/components/key-insight";
 import type { Slide } from "@/types/slides";
 
 export const slide: Slide = {
@@ -61,13 +62,12 @@ export const slide: Slide = {
         </div>
       </div>
 
-      <div className="rounded-md border-l-4 border-accent-blue bg-card p-4 mt-auto">
-        <p className="text-base leading-snug">
-          Most real deployments stack several of these. The important shift from the classical
-          era: the model itself cannot be trusted to enforce security properties. Enforcement
-          belongs in the <em>system</em> around the model.
-        </p>
-      </div>
+      <KeyInsight className="mt-auto">
+        The model itself cannot be trusted to enforce security properties.
+        Enforcement belongs in the <em>system</em> around the model &mdash; tool
+        schemas, sandboxing, output verifiers, human-in-the-loop. Real deployments
+        stack several of these.
+      </KeyInsight>
     </div>
   ),
   notes: (
