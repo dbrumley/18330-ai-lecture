@@ -1,7 +1,7 @@
 import type { Slide } from "@/types/slides";
 
 export const slide: Slide = {
-  id: 36,
+  id: 37,
   title: "Cyber Grand Challenge (CGC)",
   content: (
     <div className="flex h-full flex-col gap-4">

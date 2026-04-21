@@ -2,7 +2,7 @@ import { ShieldCheck } from "lucide-react";
 import type { Slide } from "@/types/slides";
 
 export const slide: Slide = {
-  id: 40,
+  id: 41,
   title: "Defense Using AI",
   content: (
     <div className="flex h-full flex-col justify-center gap-10">

@@ -3,7 +3,7 @@ import { Reveal } from "@/components/reveal";
 import type { Slide } from "@/types/slides";
 
 export const slide: Slide = {
-  id: 39,
+  id: 40,
   title: "Mythos — the capability frontier",
   reveals: 3,
   content: (

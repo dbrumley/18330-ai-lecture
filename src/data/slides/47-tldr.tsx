@@ -47,7 +47,7 @@ const recap: Recap[] = [
 ];
 
 export const slide: Slide = {
-  id: 46,
+  id: 47,
   title: "TL;DR",
   content: (
     <div className="flex h-full flex-col gap-5">

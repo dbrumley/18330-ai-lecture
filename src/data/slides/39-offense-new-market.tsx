@@ -48,7 +48,7 @@ const companies: Company[] = [
 ];
 
 export const slide: Slide = {
-  id: 38,
+  id: 39,
   title: "Rise of a New Market",
   content: (
     <div className="flex h-full flex-col gap-5">

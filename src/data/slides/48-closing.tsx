@@ -10,7 +10,7 @@ const sections = [
 ];
 
 export const slide: Slide = {
-  id: 47,
+  id: 48,
   title: "Thank You",
   content: (
     <div className="flex h-full flex-col justify-center items-center text-center gap-12">
