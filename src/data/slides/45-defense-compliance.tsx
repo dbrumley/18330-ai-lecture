@@ -2,7 +2,7 @@ import { Reveal } from "@/components/reveal";
 import type { Slide } from "@/types/slides";
 
 export const slide: Slide = {
-  id: 44,
+  id: 45,
   title: "Compliance & Governance",
   reveals: 3,
   content: (

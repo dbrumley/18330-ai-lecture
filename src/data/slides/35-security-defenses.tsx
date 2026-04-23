@@ -2,7 +2,7 @@ import { KeyInsight } from "@/components/key-insight";
 import type { Slide } from "@/types/slides";
 
 export const slide: Slide = {
-  id: 34,
+  id: 35,
   title: "Defenses",
   content: (
     <div className="flex h-full flex-col gap-5">

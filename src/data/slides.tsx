@@ -33,20 +33,21 @@ import { slide as slide30 } from "./slides/30-security-prompt-injection-varietie
 import { slide as slide31 } from "./slides/31-security-prompt-injection-wild";
 import { slide as slide32 } from "./slides/32-security-tool-abuse";
 import { slide as slide33 } from "./slides/33-security-agentic-attacks";
-import { slide as slide34 } from "./slides/34-security-defenses";
-import { slide as slide35 } from "./slides/35-offense-intro";
-import { slide as slide36 } from "./slides/36-offense-cgc";
-import { slide as slide37 } from "./slides/37-offense-aixcc";
-import { slide as slide38 } from "./slides/38-offense-new-market";
-import { slide as slide39 } from "./slides/39-offense-mythos";
-import { slide as slide40 } from "./slides/40-defense-intro";
-import { slide as slide41 } from "./slides/41-defense-autonomous";
-import { slide as slide42 } from "./slides/42-defense-soc";
-import { slide as slide43 } from "./slides/43-defense-slop";
-import { slide as slide44 } from "./slides/44-defense-compliance";
-import { slide as slide45 } from "./slides/45-conclusion-intro";
-import { slide as slide46 } from "./slides/46-tldr";
-import { slide as slide47 } from "./slides/47-closing";
+import { slide as slide34 } from "./slides/34-security-agent-identity";
+import { slide as slide35 } from "./slides/35-security-defenses";
+import { slide as slide36 } from "./slides/36-offense-intro";
+import { slide as slide37 } from "./slides/37-offense-cgc";
+import { slide as slide38 } from "./slides/38-offense-aixcc";
+import { slide as slide39 } from "./slides/39-offense-new-market";
+import { slide as slide40 } from "./slides/40-offense-mythos";
+import { slide as slide41 } from "./slides/41-defense-intro";
+import { slide as slide42 } from "./slides/42-defense-autonomous";
+import { slide as slide43 } from "./slides/43-defense-soc";
+import { slide as slide44 } from "./slides/44-defense-slop";
+import { slide as slide45 } from "./slides/45-defense-compliance";
+import { slide as slide46 } from "./slides/46-conclusion-intro";
+import { slide as slide47 } from "./slides/47-tldr";
+import { slide as slide48 } from "./slides/48-closing";
 
 export const slides: Slide[] = [
   slide01, slide02, slide03, slide04, slide05, slide06, slide07, slide08,
@@ -54,5 +55,5 @@ export const slides: Slide[] = [
   slide17, slide18, slide19, slide20, slide21, slide22, slide23, slide24,
   slide25, slide26, slide27, slide28, slide29, slide30, slide31, slide32,
   slide33, slide34, slide35, slide36, slide37, slide38, slide39, slide40,
-  slide41, slide42, slide43, slide44, slide45, slide46, slide47,
+  slide41, slide42, slide43, slide44, slide45, slide46, slide47, slide48,
 ];
