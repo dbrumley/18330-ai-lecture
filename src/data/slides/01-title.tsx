@@ -2,7 +2,7 @@ import type { Slide } from "@/types/slides"
 
 export const slide: Slide = {
   id: 1,
-  title: "AI Security",
+  title: "AI Cyber-security",
   content: (
     <div className="flex h-full items-center justify-center gap-16">
       {/* Left — text */}
@@ -10,13 +10,13 @@ export const slide: Slide = {
         <div className="flex items-center gap-3">
           <div className="h-px max-w-16 flex-1 bg-accent-blue" />
           <span className="text-base font-medium tracking-widest text-accent-blue uppercase">
-            CMU 18-330
+            Prof. David Brumley
           </span>
         </div>
 
         <div>
           <h1 className="text-7xl leading-none font-bold tracking-tight">
-            <span className="text-accent-blue">AI</span> Security
+            <span className="text-accent-blue">AI</span> Cybersecurity
           </h1>
           <div className="mt-4 h-1 w-24 rounded-full bg-accent-blue" />
         </div>

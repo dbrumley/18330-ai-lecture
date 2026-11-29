@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback, useLayoutEffect } from "react";
 import { Button } from "@/components/ui/button";
 import {
   ChevronLeft,
@@ -26,6 +26,27 @@ import {
   isSectionDivider,
   sectionForSlide,
 } from "@/lib/sections";
+
+// Slides are laid out on a fixed 16:9 design canvas and scaled to fit the
+// window, so a slide that fits once fits on every screen and projector.
+// Design every slide to fit inside STAGE_W x STAGE_H (minus padding).
+export const STAGE_W = 1920;
+export const STAGE_H = 1080;
+
+function useStageScale() {
+  const [el, setEl] = useState<HTMLDivElement | null>(null);
+  const [scale, setScale] = useState(1);
+  useLayoutEffect(() => {
+    if (!el) return;
+    const ro = new ResizeObserver(([entry]) => {
+      const { width, height } = entry.contentRect;
+      setScale(Math.min(width / STAGE_W, height / STAGE_H));
+    });
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [el]);
+  return [setEl, scale] as const;
+}
 
 function SectionChip({ slideId }: { slideId: number }) {
   const key = sectionForSlide(slideId);
@@ -98,6 +119,7 @@ export function Presentation({ slides }: PresentationProps) {
   const [currentSlide, setCurrentSlide] = useState(() =>
     getSlideFromHash(slides.length),
   );
+  const [stageRef, stageScale] = useStageScale();
   const [revealIndex, setRevealIndex] = useState(0);
   const [showNotes, setShowNotes] = useState(false);
   const [jumpOpen, setJumpOpen] = useState(false);
@@ -225,10 +247,18 @@ export function Presentation({ slides }: PresentationProps) {
       </CommandDialog>
 
       {/* Screen View */}
-      <div className="screen-only flex min-h-screen flex-col">
-        {/* Slide content area */}
-        <div className="flex-1 flex items-center justify-center px-12 py-10">
-          <div className="w-full max-w-5xl">
+      <div className="screen-only flex h-screen flex-col">
+        {/* Slide stage: fixed 1920x1080 canvas, scaled to the available area */}
+        <div ref={stageRef} className="relative flex-1 min-h-0 overflow-hidden">
+          <div
+            className="absolute left-1/2 top-1/2 flex items-center justify-center px-40 py-14"
+            style={{
+              width: STAGE_W,
+              height: STAGE_H,
+              transform: `translate(-50%, -50%) scale(${stageScale})`,
+            }}
+          >
+          <div className="w-full">
             <div className="slide-content relative min-h-[600px] flex flex-col">
               {/* `key={currentSlide}` remounts the wrapper on every slide change,
                   which re-triggers the fade-in animation. Result: the previous
@@ -246,6 +276,7 @@ export function Presentation({ slides }: PresentationProps) {
                 </RevealContext.Provider>
               </div>
             </div>
+          </div>
           </div>
         </div>
 
