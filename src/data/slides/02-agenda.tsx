@@ -161,19 +161,17 @@ export const slide: Slide = {
         <strong>SWE-bench</strong> is a benchmark created by Princeton
         researchers that tests whether AI models can resolve real GitHub issues
         from popular open-source Python repositories. Each task gives the model
-        a failing test and the codebase — the model must produce a patch that
+        a failing test and the codebase; the model must produce a patch that
         makes the test pass. "SWE-bench Verified" is a human-validated subset of
         500 problems confirmed to be solvable and unambiguous. A score of 93.9%
         means Mythos resolved 470 out of 500 real-world software engineering
-        problems autonomously — bug fixes, feature implementations, and
+        problems autonomously: bug fixes, feature implementations, and
         refactors.
       </p>
       <p>
-        The security implication: if a model can autonomously understand large
-        codebases well enough to diagnose and fix complex bugs, that same deep
-        code comprehension is directly transferable to finding vulnerabilities.
-        The capability gap between "fix this bug" and "find bugs like this" is
-        narrow, and closing fast.
+        Security implication: a model that can diagnose and fix complex bugs
+        in a large codebase can also find vulnerabilities in it. The gap between
+        "fix this bug" and "find bugs like this" is narrow.
       </p>
     </div>
   ),

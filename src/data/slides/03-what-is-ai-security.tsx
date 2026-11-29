@@ -18,9 +18,9 @@ const foundations: AgendaCard[] = [
     title: "The AI Landscape",
     subtitle: "What AI actually is",
     bullets: [
-      "Mechanisms: ML, symbolic, probabilistic",
-      "Search, optimization, physical",
-      "Hybrid systems, history",
+      "Four families, four questions",
+      "How we got here",
+      "ML and LLMs",
     ],
     color: "text-accent-blue",
   },
@@ -31,8 +31,8 @@ const foundations: AgendaCard[] = [
     subtitle: "The concrete moving parts",
     bullets: [
       "Training stack",
-      "Context window",
-      "Tools & function calling",
+      "Tokens & context window",
+      "Transcripts & tools",
       "Agents",
     ],
     color: "text-accent-teal",

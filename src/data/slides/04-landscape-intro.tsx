@@ -19,9 +19,9 @@ export const slide: Slide = {
       </div>
 
       <ul className="text-xl space-y-2 list-disc list-outside pl-7 marker:text-accent-blue text-muted-foreground max-w-3xl">
-        <li>What AI actually is &mdash; and how it&rsquo;s built</li>
-        <li>Seven mechanisms: ML, symbolic, search, probabilistic, optimization, physical, hybrid</li>
-        <li>A brief history of the field</li>
+        <li>What AI is: four families, four questions</li>
+        <li>How the field got here</li>
+        <li>Machine learning and LLMs</li>
       </ul>
     </div>
   ),
@@ -29,7 +29,7 @@ export const slide: Slide = {
     <div className="space-y-3">
       <p>
         Section opener for part 1. Goal: ground students in the breadth of what we mean by &quot;AI
-        systems&quot; today before we start asking what it takes to secure them. The four bullets
+        systems&quot; today before we start asking what it takes to secure them. The three bullets
         preview the slides that follow in this section.
       </p>
     </div>

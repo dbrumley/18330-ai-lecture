@@ -25,9 +25,12 @@
   /* Scale the rem base down so all text / padding / gaps shrink together.
      Every slide on the deck fits within landscape-letter at 0.5in margins
      at this size; content-heavy slides would overflow otherwise. Independent
-     of screen font-size (which is 18px for lecture-hall readability). */
+     of screen font-size (which is 20px for lecture-hall readability). The
+     compressed type ramp adds a few pixels to slides heavy in text-xs/sm,
+     so this is 12.6px rather than the prior 13px to keep the tightest
+     slide (32) inside the printable area. */
   html {
-    font-size: 13px;
+    font-size: 12.6px;
   }
 
   .screen-only {

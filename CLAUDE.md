@@ -45,10 +45,14 @@ When in doubt, write one short paragraph that a busy teacher would actually use 
 - `landscape-*` → section 1 (accent-blue, Layers icon)
 - `anatomy-*` → section 2 (accent-teal, Network icon)
 - `security-*` → section 3 (accent-red, Shield icon)
-- `deepdive-*` → section 4 (accent-yellow, Crosshair icon) — not yet built
+- `offense-*` → section 4 (accent-yellow)
+- `defense-*` → section 5 (accent-green)
+- `conclusion-intro`, `tldr`, `closing` → wrap-up
 - Section dividers: `NN-<section>-intro.tsx`, mirror the agenda-card style (big "0N" + icon + title + subtitle + preview bullets)
 
-**Registration:** every slide is imported in `src/data/slides.tsx` and placed in the `slides` array in order. Each slide's `id` field must equal its position in the array (1-indexed). When reordering, update both the file name, the `id`, and the import in `slides.tsx`.
+**Registration:** every slide is imported in `src/data/slides.tsx` and placed in the `slides` array in order. Each slide's `id` field must equal its position in the array (1-indexed). When reordering, update both the file name, the `id`, and the import in `slides.tsx`. **Also update the slide-id ranges and divider ids in `src/lib/sections.ts`** — the section breadcrumb chip is driven by hardcoded ranges there.
+
+**Cross-references:** refer to other slides by name or section ("the transcript slide", "section 3"), never by slide number — numbers go stale on every reorder.
 
 **Bulleted lists:** always native `list-disc list-outside` with `marker:text-accent-blue`. Padding is `pl-7` for full-width, `pl-5`/`pl-6` inside cards. **Never** hand-roll `<span>&#8226;</span>` bullets with flex rows — misaligns with text centerline.
 
@@ -61,9 +65,13 @@ When in doubt, write one short paragraph that a busy teacher would actually use 
 - Exposes: `border-l-4 border-accent-red` card, label "WHAT IT EXPOSES"
 - Use this pairing whenever a slide is establishing a component that security will later attack.
 
+**Density:** at most ~2 bulleted cards per slide and ~4 bullets per card. If a slide needs more, move detail to notes or split into a concept slide + a worked-example slide (see Agents / An Agent in Action). Check new slides fit the canvas (below).
+
+**Canvas:** slides render on a fixed **1920×1080** stage (`STAGE_W`/`STAGE_H` in `Presentation.tsx`) that is scaled to fit the browser window, so a slide that fits once fits on every screen. Usable content area is ~1520×968 (stage padding `px-40 py-14`). Never size slides with `vh`/`vw`. To verify, jump through every slide and confirm nothing renders outside the stage's padded box.
+
 **Card container:** `rounded-md border border-border bg-card p-*`
 
-**Click-to-reveal (`reveals` + `<Reveal>`):** Slides can set `reveals: N` and wrap content in `<Reveal step={i}>` from `@/components/reveal`. The presenter advances reveals with arrow/space before advancing to the next slide. **Rule:** when a slide uses reveals, animate **top-down** — any element below a revealable element must itself be gated behind at least as high a step, so the bottom never shows before the top has finished. A clean slide 14: stages 1–4 reveal at steps 1–4, then the glossary and Strength/Weakness row reveal together at step 5.
+**Click-to-reveal (`reveals` + `<Reveal>`):** Slides can set `reveals: N` and wrap content in `<Reveal step={i}>` from `@/components/reveal`. The presenter advances reveals with arrow/space before advancing to the next slide. **Rule:** when a slide uses reveals, animate **top-down** — any element below a revealable element must itself be gated behind at least as high a step, so the bottom never shows before the top has finished. A clean example is the Training Stack slide: stages 1–4 reveal at steps 1–4, then the glossary and Enables/Exposes row reveal together at step 5.
 
 ## Dev
 

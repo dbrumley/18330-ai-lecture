@@ -10,6 +10,17 @@
     --font-sans: 'Inter Variable', sans-serif;
     --font-mono: 'JetBrains Mono Variable', monospace;
 
+    /* Compress the bottom of the type ramp for lecture-hall readability.
+       Defaults are 0.75rem / 0.875rem; at 18px root those were 13.5px / 15.75px,
+       which is too small on a projector. Lifted floor is 16.2px / 17.1px while
+       text-base (1rem = 18px) and above stay put, so visual hierarchy holds and
+       slides don't overflow. Print uses the same compressed ramp at its 13px
+       root, which is the size already audited to fit landscape-letter. */
+    --text-xs: 0.9rem;
+    --text-xs--line-height: calc(1.25 / 0.9);
+    --text-sm: 0.95rem;
+    --text-sm--line-height: calc(1.4 / 0.95);
+
     /* VS Code Dark+ token colors — semantic, not decorative */
     --color-accent-blue: #569cd6;
     --color-accent-teal: #4ec9b0;
@@ -159,7 +170,7 @@
     @apply font-sans;
     /* Bigger rem base on screen for lecture-hall viewing. Every text/padding/gap
        size in the deck is rem-based, so this scales everything proportionally.
-       Print CSS overrides this to 13.6px so slides still fit on a page. */
-    font-size: 18px;
+       Print CSS overrides this to 13px so slides still fit on a page. */
+    font-size: 20px;
   }
 }
